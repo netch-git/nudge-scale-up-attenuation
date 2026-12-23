@@ -7,6 +7,8 @@ execute:
   warning: false
   message: false
 
+bibliography: references.bib
+
 format:
   docx:
     toc: false

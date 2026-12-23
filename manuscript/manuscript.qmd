@@ -1,14 +1,12 @@
 ---
 title: "Choice Architecture Effectiveness and Scale-Up Attenuation: A Publication-Bias-Adjusted Multilevel Meta-Analysis Integrated with Household Energy Consumption Panels"
-subtitle: "Preprint Draft"
+subtitle: "Anonymized Manuscript for Double-Anonymous Peer Review"
 author:
-  - name: "Author Name (Anonymized for Peer Review)"
-    affiliation: "Affiliation"
+  - name: "Anonymous Author(s)"
+    affiliation: "[Affiliation Removed for Peer Review]"
 date: "2026"
 abstract: |
-  Replace this paragraph with the structured or unstructured abstract of the manuscript.
-  Keep the word count within the target journal limit and draw all reported figures from
-  audited outputs rather than manual transcription.
+  Policy debates over behavioral nudging center on two empirical questions that are rarely separated. The first question is whether choice architecture interventions retain real effects after correcting for publication bias. The second question is how far effect sizes decline when interventions move from small academic pilots to large-scale public or utility trials. This study pairs a replication of benchmark choice architecture data with an extended PRISMA 2020 synthesis of environmental and household energy field experiments published between 2022 and 2026. All primary outcomes are converted to Hedges' g and modeled with three-level restricted maximum likelihood estimation and CR2 cluster-robust standard errors. Publication bias is evaluated with contour-enhanced funnel plots, multilevel Egger and PET-PEESE regressions, Vevea-Hedges step-function selection models, and Robust Bayesian Meta-Analysis (RoBMA) fitted to the most precise estimate per study. Scale-up attenuation is tested by regressing effect sizes on log sample size and implementation context. Finally, country-year observations are merged with Eurostat household energy consumption quantities (nrg_d_hhq) and World Bank World Development Indicators to evaluate whether fossil-fuel share, heating demand, and energy intensity explain heterogeneity in environmental nudges. All quantitative tables, figures, and robustness diagnostics are generated directly from the reproducible pipeline under `audited_outputs/`.
 format:
   docx:
     number-sections: true
@@ -20,25 +18,75 @@ format:
 
 # Introduction
 
-Provide background, research gap, and the primary research questions here.
+Choice architecture interventions, commonly described as nudges, are widely promoted as low-cost policy tools for household energy conservation and climate mitigation [@allcott2011social; @benartzi2017should]. Yet the reliability of the underlying evidence base is contested. A large synthesis by @mertens2022effectiveness reported positive average effects across behavioral domains and intervention types, accompanied by a subsequent correction [@mertens2022correction]. Reanalyzing the same corrected dataset with Robust Bayesian Meta-Analysis (RoBMA), @maier2022no found severe publication bias and concluded that little overall evidence remains once bias is adjusted. In parallel, @szaszi2022no argued that average effects mask wide heterogeneity across contexts, while @mertens2022reply emphasized structured design and contextual variation as priorities for future work.
+
+A second line of evidence raises a separate concern about policy transfer at scale. Comparing academic studies with field trials run by two major government nudge units, @dellavigna2022rcts showed that average effects drop sharply when programs are deployed administratively at large sample sizes. This attenuation mirrors earlier field findings in household energy conservation, where home energy reports work reliably in some regions and cohorts yet show smaller or decaying effects outside early adopter markets [@allcott2014short; @andor2020social]. In contrast, opt-out default tariffs for green electricity often produce large shifts in enrollment [@ebeling2015domestic; @jachimowicz2019when], which suggests that intervention mechanism is central to whether an effect survives scaling.
+
+Previous reviews address these issues largely in isolation. Earlier quantitative syntheses documented substantial dispersion across nudge categories [@hummel2019how; @bergquist2023field], and the PNAS exchange examined publication bias using the pre-2022 archive without modeling real-world macro energy conditions. In particular, few studies test whether the effectiveness of environmental nudges shifts across national household energy mixes or following the post-2022 European energy price shock.
+
+This paper investigates three research questions. First (RQ1), which intervention categories (*Information*, *Assistance*, and *Structure*) retain positive residual effects when multilevel dependency and publication bias are adjusted together? Second (RQ2), how strongly are sample size ($\log N$) and implementation context (academic pilot versus large-scale government or utility trial) associated with effect attenuation? Third (RQ3), are national household energy consumption structures and macroeconomic indicators linked to heterogeneity in environmental nudge effectiveness?
+
+# Theory and Hypotheses
+
+Three testable hypotheses guide the empirical design.
+
+First, information-based nudges rely on attention, comprehension, and voluntary response, making them vulnerable to selective reporting of positive pilot results and small-sample variance [@maier2022no]. Structural interventions, by contrast, alter choice defaults or physical architecture directly and reduce reliance on active effort [@jachimowicz2019when; @ebeling2015domestic]. Accordingly, H1 predicts that after adjusting for publication bias via PET-PEESE, Vevea-Hedges selection models, and RoBMA, *Information* interventions converge toward zero, whereas *Structure* interventions retain a small-to-moderate positive effect.
+
+Second, large-scale administrative and utility trials include broader, less selected populations, face implementation friction, and are more likely to be pre-registered or documented regardless of null findings [@dellavigna2022rcts]. Accordingly, H2 predicts a negative slope on $\log N$ and lower mean standardized effects for `large_scale_government_or_utility` trials relative to `academic_pilot` studies.
+
+Third, the marginal return to environmental nudges is shaped by baseline energy use and fuel mix [@andor2020social; @bergquist2023field]. Households in economies with high fossil-fuel dependence, high heating shares, or rising electricity intensity face different financial and structural incentives when exposed to conservation prompts. Accordingly, H3 predicts that country-year indicators from Eurostat `nrg_d_hhq` and World Bank WDI moderate environmental nudge effect sizes.
 
 # Data and Methods
 
-Describe literature retrieval, screening criteria, public macro data sources, and statistical modeling procedures.
-All configuration parameters are maintained in `config/`.
+## Benchmark Data and PRISMA 2020 Extension
+
+The empirical design follows PRISMA 2020 reporting standards [@page2021prisma] and integrates two data waves. The first wave replicates the corrected benchmark dataset from @mertens2022effectiveness and the reanalysis materials of @maier2022no, retrieved directly from their public OSF archives. The second wave extends coverage to field experiments and randomized controlled trials published between 2022 and 2026 in environmental and household energy domains. Automated retrieval queries the OpenAlex API using structured `filter=` and minimal `select=` parameters defined externally in `config/search_config.yaml`, supplemented by zero-cost discovery across Semantic Scholar, PubMed/PMC, Crossref, and preprint servers.
+
+Inclusion requires an observed behavioral outcome (for example, metered electricity savings, green tariff enrollment, verified recycling weight, or measured emissions), a randomized or field-experimental comparison, sufficient data to calculate Hedges' *g* and its sampling variance, and a non-retracted, verifiable identifier. Hypothetical choice tasks, stated-preference vignettes, intention-only questionnaires, duplicate reports of identical cohorts, and retracted records are excluded. Every candidate DOI is audited against Crossref and OpenAlex (with DataCite fallback for dataset DOIs) prior to analysis via `src/02_audit_dois_and_retractions.py`.
+
+To support transparent solo-author reliability, every extracted extension record follows `protocol/coding_schema.csv` and stores a verbatim page/table locator (`source_quote_and_locator`). Following a washout period of at least two weeks, a blind second coding pass (`pass2_recheck`) produces intra-rater Cohen's $\kappa$ and correlation checks stored in `audited_outputs/tables/coding_reliability.csv`.
+
+## Macro Household Energy Panels
+
+To evaluate RQ3 without proprietary databases, each study observation is linked by ISO 3166-1 alpha-3 country code and `data_collection_year` to two public panels:
+
+1. **Eurostat `nrg_d_hhq`** [@eurostat2026nrg]: Annual household final energy consumption quantities in terajoules (`unit=TJ`) retrieved through the Eurostat Dissemination REST API (JSON-stat 2.0). Derived features are total household energy use, space heating share, water heating share, lighting and appliances share, fossil-fuel share (solid fossil fuels, natural gas, and oil products), electricity share, and renewable share.
+2. **World Bank World Development Indicators (WDI API v2)**: Country-year baseline variables for PPP GDP per capita (`NY.GDP.PCAP.PP.KD`), electric power consumption per capita (`EG.USE.ELEC.KH.PC`), fossil-fuel share of total energy (`EG.USE.COMM.FO.ZS`), renewable share of final energy (`EG.FEC.RNEW.ZS`), and primary energy intensity (`EG.EGY.PRIM.PP.KD`).
+
+When a study reports only publication year (benchmark wave), `data_collection_year` is approximated as publication year minus one and flagged in the harmonized panel. When an exact year observation is absent (for example, recent 2025–2026 trials released ahead of official statistical tables), matching falls back up to two prior years (`lag` in `{0, 1, 2}`), and exact match lags are preserved for auditability. A binary indicator (`post_2022_energy_crisis`) marks trials executed in 2022 or later.
+
+## Effect Size Harmonization and Statistical Models
+
+All effect sizes are converted to Hedges' *g* with small-sample bias correction $J(df) = 1 - 3 / (4\,df - 1)$ and oriented so that positive values represent pro-environmental or policy-target behavior change. Binary proportions are converted via log-odds scaling with a 0.5 continuity correction for empty cells.
+
+Primary pooled models account for dependent effect sizes within studies using three-level restricted maximum likelihood estimation [@viechtbauer2010conducting; @cheung2014modeling] paired with CR2 small-sample cluster-robust variance estimation [@pustejovsky2018small]. Heterogeneity is summarized through $Q$, level-specific $\tau^2$, multilevel $I^2$, and 95% prediction intervals. Publication bias is evaluated with four complementary methods: contour-enhanced funnel plots, multilevel Egger and PET-PEESE regressions [@stanley2014meta], Vevea-Hedges step-function selection models [@vevea1995general], and RoBMA fitted to the most precise estimate per study [@maier2023robma].
+
+Scale-up attenuation (RQ2) is estimated with multilevel meta-regressions of Hedges' *g* on $\log(N)$, `trial_context`, and an interaction between *Structure* interventions and $\log(N)$, alongside an *Environment*-only specification and an outlier-trimmed check ($|g| \le 3$). Cross-level macro moderation (RQ3) enters each Eurostat and WDI feature together with $\log(N)$. Study-level leave-one-out sensitivity checks assess influence across all primary estimates. All scripts fix the random seed at `20261223`.
 
 # Results
 
-Present findings derived strictly from files in `audited_outputs/tables/` and `audited_outputs/figures/`.
+All tables and figures below are populated directly from audited CSV and 300-DPI PNG files under `audited_outputs/` by `scripts/populate_manuscript_tables.py`. Prior to running the complete Colab analysis notebook (`notebooks/colab_full_pipeline.ipynb`), result tables remain unpopulated rather than containing placeholder or synthetic values.
+
+<!-- BEGIN_AUDITED_RESULTS -->
+
+*Results pending execution of `notebooks/colab_full_pipeline.ipynb` and `scripts/populate_manuscript_tables.py`. All reported estimates will be pulled automatically from `audited_outputs/tables/` and `audited_outputs/figures/`.*
+
+<!-- END_AUDITED_RESULTS -->
 
 # Discussion
 
-Interpret the empirical results, methodological limitations, and implications for policy and research.
+This study separates two mechanisms that are often conflated in behavioral policy debates: publication selection among smaller studies and genuine attenuation when interventions scale to broad populations. Evaluating both dimensions inside a single multilevel framework clarifies whether observed gaps reflect statistical artifact, structural differences across intervention categories, or real-world contextual limits [@dellavigna2022rcts; @maier2022no].
+
+For policy design in household energy transitions, the distinction between *Information* and *Structure* interventions is practically important. Where evidence depends mainly on attention-intensive prompts or social comparisons, policy agencies should treat pilot percentage reductions as upper bounds and favor pre-registered large-scale evaluation before national rollout [@allcott2014short; @andor2020social]. Conversely, where default settings and structural choice redesign remain durable under bias adjustment, policymakers have stronger grounds for deployment within clear consumer-protection rules [@ebeling2015domestic; @jachimowicz2019when].
+
+## Limitations
+
+Several limitations apply to this synthesis. First, bibliographic retrieval relies on free and open APIs (OpenAlex, Semantic Scholar, PubMed/PMC, Crossref, and preprint repositories) rather than paid subscription indexes such as Scopus or Web of Science; some paywalled grey literature or non-indexed regional reports may therefore remain omitted. Second, the three-level structure cannot be integrated directly inside exact Bayesian selection-model likelihoods, so RoBMA is estimated on the most precise effect size per study alongside cluster-robust PET-PEESE and Vevea-Hedges models [@maier2022no]. Third, Eurostat `nrg_d_hhq` covers European countries only; non-European trials rely on broader World Bank WDI energy indicators, so cross-regional comparisons should interpret fuel-specific findings carefully. Fourth, solo-author coding relies on intra-rater reliability checks rather than multi-coder consensus, although verbatim source locators and open data scripts preserve full auditability.
 
 # Conclusion
 
-Summarize the core contribution concisely.
+Integrating bias-adjusted multilevel meta-analysis, scale-up meta-regression, and public household energy panels provides a rigorous, zero-cost framework for testing when choice architecture works in real policy settings. Once finalized through the reproducible Colab pipeline and verified against the live DOI audit, the empirical outputs in `audited_outputs/` directly determine the strength of support for H1 through H3 and inform evidence-based energy conservation policy.
 
 # References
 
-<!-- Citations are managed in manuscript/references.bib after DOI verification. -->
+<!-- Citations are generated automatically from manuscript/references.bib via Citeproc. -->

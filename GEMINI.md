@@ -56,7 +56,7 @@
 ---
 
 ## 6. プロジェクト固有コンテキスト（新規リポジトリ作成時に以下を記入）
-- **Project Slug**: `YYYY_project_short_name`
-- **Target Journals**: （第1候補誌名 / 引用スタイル / 語数制限 / 査読方式）
-- **Core RQs & Hypotheses**: （RQ1〜RQ3、主要変数定義、除外基準）
-- **Frozen Snapshot Date**: `YYYY-MM-DD`
+- **Project Slug**: `2026_nudge_scale_up_attenuation`
+- **Target Journals**: *Energy Policy* / *Journal of Environmental Psychology*（Elsevier / APA 7th author-date / Abstract ≤ 250 words / 3–5 Highlights ≤ 85 chars / Double-anonymous peer review / 購読型 APC 0円トラック）、バックアップ候補：*Journal of Behavioral and Experimental Economics*（Elsevier）、*Journal of Public Policy*（Cambridge University Press）
+- **Core RQs & Hypotheses**: RQ1–RQ3・H1–H3（`protocol/proposal.md` 準拠）。主要効果量は Hedges' *g*、介入類型 `intervention_type` ∈ `{Information, Assistance, Structure}`、実装規模 `trial_context` ∈ `{academic_pilot, large_scale_government_or_utility}` と log(*N*)、マクロ結合は Eurostat `nrg_d_hhq` + World Bank WDI API v2。仮想選択・自己報告意図のみの研究および撤回文献は除外。
+- **Frozen Snapshot Date**: 取得時に `audited_outputs/tables/macro_panel_coverage.csv` および `literature/openalex_search_summary.json` に動的記録（ベースライン作成日: `2026-12-23`）

@@ -2,11 +2,33 @@ project:
   id: "007"
   slug: "nudge-scale-up-attenuation"
   title: "Choice Architecture Effectiveness and Scale-Up Attenuation"
+  random_seed: 20261223
+
+target_journal:
+  primary: "Energy Policy / Journal of Environmental Psychology"
+  backups:
+    - "Journal of Behavioral and Experimental Economics"
+    - "Journal of Public Policy"
+  citation_style: "APA 7th (author-date)"
+  abstract_max_words: 250
+  highlights_min: 3
+  highlights_max: 5
+  highlight_max_chars: 85
+  peer_review: "double_anonymous"
+  apc_track: "subscription_hybrid_zero_apc"
+
+execution_limits:
+  pilot:
+    openalex_max_records: 25
+  full:
+    openalex_max_records: 800
 
 literature_search:
   publication_year_min: 2010
   publication_year_max: 2026
   extension_year_min: 2022
+  openalex_select_fields: "id,doi,title,publication_year,authorships,primary_location,cited_by_count,open_access,type,is_retracted"
+  openalex_filter_clause: '("nudge" OR "choice architecture" OR "default option" OR "social norm" OR "behavioral intervention") AND ("energy conservation" OR "electricity" OR "pro-environmental" OR "carbon" OR "recycling") AND ("field experiment" OR "RCT" OR "randomized controlled trial" OR "scale")'
   databases:
     - "OpenAlex API (filter + select; OPENALEX_API_KEY)"
     - "Semantic Scholar"
@@ -42,21 +64,50 @@ picos:
 benchmark_osf:
   maier_2022_reanalysis: "https://osf.io/svz6e/"
   mertens_2022_original: "https://osf.io/ubt9a/"
+  osf_api_nodes:
+    - "ubt9a"
+    - "svz6e"
+  expected_primary_csv: "mhhb_nma_data_corrected.csv"
 
 macro_open_data:
   merge_key:
     - "iso3_country_code"
     - "data_collection_year"
   fallback_year_lag: 2
+  year_min: 2008
+  year_max: 2025
   sources:
     eurostat_nrg_d_hhq:
       doi: "https://doi.org/10.2908/nrg_d_hhq"
       url: "https://ec.europa.eu/eurostat/databrowser/product/view/nrg_d_hhq"
+      api_endpoint: "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_d_hhq"
+      unit: "TJ"
+      since_time_period: 2008
+      nrg_bal_codes:
+        - "FC_OTH_HH_E"
+        - "FC_OTH_HH_E_SH"
+        - "FC_OTH_HH_E_WH"
+        - "FC_OTH_HH_E_LE"
+      siec_codes:
+        - "TOTAL"
+        - "SFF_P1000_S2000"
+        - "G3000"
+        - "O4000"
+        - "RA000"
+        - "E7000"
+        - "H8000"
       coverage: "2010-2024 annual household energy consumption (updated Sep 2026)"
       variables: ["consumption_by_end_use", "consumption_by_fuel"]
     world_bank_wdi:
       api_docs: "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation"
+      api_base_url: "https://api.worldbank.org/v2"
       portal: "https://data.worldbank.org/"
+      indicators:
+        wdi_gdp_ppp_pc: "NY.GDP.PCAP.PP.KD"
+        wdi_elec_kwh_pc: "EG.USE.ELEC.KH.PC"
+        wdi_fossil_share_pct: "EG.USE.COMM.FO.ZS"
+        wdi_renewable_share_pct: "EG.FEC.RNEW.ZS"
+        wdi_energy_intensity: "EG.EGY.PRIM.PP.KD"
       variables: ["gdp_per_capita", "electricity_prices_or_energy_intensity", "fossil_fuel_share"]
 
 analysis:

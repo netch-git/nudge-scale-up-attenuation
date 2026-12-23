@@ -1,0 +1,27 @@
+source,doi,crossref_found,crossref_title,crossref_year,crossref_update_types,openalex_found,openalex_is_retracted,retraction_flag,checked_at_utc,error
+bib:mertens2022effectiveness,10.1073/pnas.2107346118,True,The effectiveness of nudging: A meta-analysis of choice architecture interventions across behavioral domains,2022,,True,False,clean,2026-12-23T23:33:24Z,
+bib:mertens2022correction,10.1073/pnas.2204059119,True,"Correction for Mertens et al., The effectiveness of nudging: A meta-analysis of choice architecture interventions across behavioral domains",2022,correction,True,False,corrected,2026-12-23T23:33:25Z,
+bib:maier2022no,10.1073/pnas.2200300119,True,No evidence for nudging after adjusting for publication bias,2022,,True,False,clean,2026-12-23T23:33:26Z,
+bib:szaszi2022no,10.1073/pnas.2200732119,True,No reason to expect large and consistent effects of nudge interventions,2022,,True,False,clean,2026-12-23T23:33:27Z,
+bib:mertens2022reply,10.1073/pnas.2202928119,True,"Reply to Maier et al., Szaszi et al., and Bakdash and Marusich: The present and future of choice architecture research",2022,,True,False,clean,2026-12-23T23:33:27Z,
+bib:dellavigna2022rcts,10.3982/ECTA18709,True,RCTs to Scale: Comprehensive Evidence From Two Nudge Units,2022,,True,False,clean,2026-12-23T23:33:28Z,
+bib:allcott2011social,10.1016/j.jpubeco.2011.03.003,True,Social norms and energy conservation,2011,,True,False,clean,2026-12-23T23:33:28Z,
+bib:allcott2014short,10.1257/aer.104.10.3003,True,The Short-Run and Long-Run Effects of Behavioral Interventions: Experimental Evidence from Energy Conservation,2014,,True,False,clean,2026-12-23T23:33:29Z,
+bib:andor2020social,10.1016/j.jeem.2020.102351,True,Social Norms and Energy Conservation Beyond the US,2020,,True,False,clean,2026-12-23T23:33:29Z,
+bib:ebeling2015domestic,10.1038/nclimate2681,True,Domestic uptake of green energy promoted by opt-out tariffs,2015,,True,False,clean,2026-12-23T23:33:30Z,
+bib:bergquist2023field,10.1073/pnas.2214851120,True,Field interventions for climate change mitigation behaviors: A second-order meta-analysis,2023,,True,False,clean,2026-12-23T23:33:31Z,
+bib:benartzi2017should,10.1177/0956797617702501,False,,,,True,False,clean,2026-12-23T23:33:32Z,
+bib:hummel2019how,10.1016/j.socec.2019.03.005,False,,,,True,False,clean,2026-12-23T23:33:32Z,
+bib:jachimowicz2019when,10.1017/bpp.2018.43,True,When and why defaults influence decisions: a meta-analysis of default effects,2019,,True,False,clean,2026-12-23T23:33:33Z,
+bib:viechtbauer2010conducting,10.18637/jss.v036.i03,True,"Conducting Meta-Analyses in
+                    <i>R</i>
+                    with the
+                    <b>metafor</b>
+                    Package",2010,,True,False,clean,2026-12-23T23:33:33Z,
+bib:pustejovsky2018small,10.1080/07350015.2016.1247004,True,Small-Sample Methods for Cluster-Robust Variance Estimation and Hypothesis Testing in Fixed Effects Models,2018,,True,False,clean,2026-12-23T23:33:34Z,
+bib:maier2023robma,10.1037/met0000405,True,Robust Bayesian meta-analysis: Addressing publication bias with model-averaging.,2023,,True,False,clean,2026-12-23T23:33:35Z,
+bib:vevea1995general,10.1007/BF02294384,True,A General Linear Model for Estimating Effect Size in the Presence of Publication Bias,1995,,True,False,clean,2026-12-23T23:33:35Z,
+bib:stanley2014meta,10.1002/jrsm.1095,True,Meta-regression approximations to reduce publication selection bias,2014,,True,False,clean,2026-12-23T23:33:36Z,
+bib:cheung2014modeling,10.1037/a0032968,True,Modeling dependent effect sizes with three-level meta-analyses: A structural equation modeling approach.,2014,,True,False,clean,2026-12-23T23:33:36Z,
+bib:page2021prisma,10.1136/bmj.n71,True,The PRISMA 2020 statement: an updated guideline for reporting systematic reviews,2021,,True,False,clean,2026-12-23T23:33:37Z,
+bib:eurostat2026nrg,10.2908/nrg_d_hhq,False,,,,True,False,clean,2026-12-23T23:33:37Z,
