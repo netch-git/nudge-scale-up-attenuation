@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this repository or template, please cite it using the metadata below."
-title: "[Paper Title in English]"
+title: "Choice Architecture Effectiveness and Scale-Up Attenuation: A Publication-Bias-Adjusted Multilevel Meta-Analysis Integrated with Household Energy Consumption Panels"
 type: software
 authors:
   - family-names: Yamane
@@ -9,4 +9,4 @@ authors:
     affiliation: "Independent Researcher, Japan"
 year: 2026
 license: MIT
-repository-code: "https://github.com/netch-git/paper-template"
+repository-code: "https://github.com/netch-git/nudge-scale-up-attenuation"

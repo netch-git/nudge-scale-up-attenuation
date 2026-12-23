@@ -1,5 +1,5 @@
 ---
-title: "Paper Title in English"
+title: "Choice Architecture Effectiveness and Scale-Up Attenuation: A Publication-Bias-Adjusted Multilevel Meta-Analysis Integrated with Household Energy Consumption Panels"
 subtitle: "Preprint Draft"
 author:
   - name: "Author Name (Anonymized for Peer Review)"

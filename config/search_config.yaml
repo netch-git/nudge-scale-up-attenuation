@@ -1,0 +1,72 @@
+project:
+  id: "007"
+  slug: "nudge-scale-up-attenuation"
+  title: "Choice Architecture Effectiveness and Scale-Up Attenuation"
+
+literature_search:
+  publication_year_min: 2010
+  publication_year_max: 2026
+  extension_year_min: 2022
+  databases:
+    - "OpenAlex API (filter + select; OPENALEX_API_KEY)"
+    - "Semantic Scholar"
+    - "PubMed / PMC"
+    - "Crossref"
+    - "arXiv / SocArXiv / PsyArXiv"
+  query_terms:
+    intervention:
+      - "nudge"
+      - "choice architecture"
+      - "default option"
+      - "social norm"
+      - "behavioral intervention"
+    domain:
+      - "energy conservation"
+      - "electricity"
+      - "pro-environmental"
+      - "carbon"
+      - "recycling"
+    design:
+      - "field experiment"
+      - "RCT"
+      - "randomized controlled trial"
+      - "scale"
+
+picos:
+  population: "Households, consumers, and citizens in field settings"
+  intervention_exposure: "Choice architecture / behavioral nudge interventions coded by intervention_type (Information, Assistance, Structure) and trial_context (academic_pilot vs. large_scale_government_or_utility)"
+  outcome: "Observed behavioral outcomes (kWh reduction, choice share, emissions, recycling) with Cohen's d / Hedges' g / percentage-point difference and sample size N"
+  study_design: "Field experiments, RCTs, and large-scale administrative trials (2010-2026); excluding hypothetical choices and self-reported intentions only"
+  double_coding_min_kappa: 0.80
+
+benchmark_osf:
+  maier_2022_reanalysis: "https://osf.io/svz6e/"
+  mertens_2022_original: "https://osf.io/ubt9a/"
+
+macro_open_data:
+  merge_key:
+    - "iso3_country_code"
+    - "data_collection_year"
+  fallback_year_lag: 2
+  sources:
+    eurostat_nrg_d_hhq:
+      doi: "https://doi.org/10.2908/nrg_d_hhq"
+      url: "https://ec.europa.eu/eurostat/databrowser/product/view/nrg_d_hhq"
+      coverage: "2010-2024 annual household energy consumption (updated Sep 2026)"
+      variables: ["consumption_by_end_use", "consumption_by_fuel"]
+    world_bank_wdi:
+      api_docs: "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation"
+      portal: "https://data.worldbank.org/"
+      variables: ["gdp_per_capita", "electricity_prices_or_energy_intensity", "fossil_fuel_share"]
+
+analysis:
+  r_packages: ["metafor", "clubSandwich", "RoBMA"]
+  primary_effect_size: "hedges_g"
+  meta_model: "three_level_reml_with_cr2_rve"
+  bias_and_scale_checks:
+    - "contour_enhanced_funnel"
+    - "multilevel_egger"
+    - "vevea_hedges_selection_model"
+    - "robma_representative_effect"
+    - "log_n_and_trial_context_metaregression"
+    - "leave_one_out_sensitivity"

@@ -1,38 +1,61 @@
-# [Paper Title in English]
+# nudge-scale-up-attenuation
 
-Replication package and submission archive for: **Koichi Yamane** (Independent Researcher, Japan; ORCID: 0009-0007-8227-5727). *[Paper Title in English]* (2026).
+**Choice Architecture Effectiveness and Scale-Up Attenuation: A Publication-Bias-Adjusted Multilevel Meta-Analysis Integrated with Household Energy Consumption Panels**
+
+選択アーキテクチャ（ナッジ）の実効性と「スケールアップ時の効果減衰」：出版バイアス補正付き多層メタ分析と家庭エネルギー消費パネルの統合検証
+
+* **Origin Archive**: [`netch-git/paper-idea-archive`](https://github.com/netch-git/paper-idea-archive) (`007`)
+* **Base Constitution**: [`netch-git/paper-template`](https://github.com/netch-git/paper-template)
+
+---
 
 ## Overview
 
-This repository provides a reproducible research pipeline combining:
+This repository houses a reproducible, zero-survey / zero-experiment research pipeline combining:
+1. **Benchmark Replication & PRISMA 2020 Extension** (`metafor` + `clubSandwich` CR2 RVE + `RoBMA`): Replicating Maier et al. (2022) / Mertens et al. (2022) OSF datasets and extending with 2022–2026 environmental and energy-conservation field RCTs, separating *Information*, *Assistance*, and *Structure/Default* interventions.
+2. **Scale-Up Attenuation Modeling**: Testing voltage drop across $\log(N)$ and `trial_context` (academic pilot vs. large-scale government/utility nudge trials).
+3. **Household Energy Consumption Panel Integration**: Merging study country × year keys with **Eurostat `nrg_d_hhq`** (households energy consumption – quantities, DOI: [`10.2908/nrg_d_hhq`](https://doi.org/10.2908/nrg_d_hhq)) and **World Bank WDI API v2**.
 
-1. **PRISMA 2020 Systematic Review & Three-Level Meta-Analysis**: Structured literature retrieval via OpenAlex (`filter` + `select` only), screening logs, effect-size extraction, cluster-robust variance estimation (CR2), heterogeneity diagnostics, publication-bias tests, and leave-one-study-out sensitivity checks.
-2. **Public Macro Open-Data Integration & Panel Validation**: Cross-level merging of study-level estimates with UN E-Government Knowledgebase (EKAP) indicators (2003–2026) and Worldwide Governance Indicators (WGI 2026 Update, covering 1996–2025), alongside two-way fixed-effects panel checks.
-3. **Single-Source Multi-Format Manuscript Build**: Quarto (`manuscript/manuscript.qmd`) dynamically reads audited tables and figures from `audited_outputs/` to generate journal-specific LaTeX (`.tex`), Word (`.docx`), and preprint PDF outputs.
+## Target Journals (Subscription Hybrid / Zero-APC Track)
 
-## Folder Layout
+1. **Journal of Environmental Psychology / Energy Policy** (Elsevier / Hybrid OA, $0 subscription track)
+2. **Journal of Behavioral and Experimental Economics** (Elsevier / Hybrid OA, $0 subscription track)
+3. **Journal of Public Policy** (Cambridge University Press / Hybrid OA, $0 subscription track)
 
-- Root files hold `GEMINI.md`, `.gitignore`, `CITATION.cff`, `LICENSE`, and Python/R dependency locks (`requirements.txt`, `renv.lock`).
-- `config/` keeps YAML search rules, date bounds, pilot flags, and PICOS screening criteria outside code.
-- `protocol/` and `literature/` store preregistration drafts, screening records, and extracted effect sizes while excluding copyrighted PDFs from Git.
-- `data/` separates raw downloads (`data/raw/`) from processed analytic tables (`data/processed/`), ignored in Git and shared as frozen release snapshots.
-- `src/`, `scripts/`, and `tests/` house numbered Python/R steps, metadata toggles, AI-style checks, and unit tests.
-- `audited_outputs/` stores final 300 DPI figures and summary CSV tables read by `manuscript/` Quarto builds.
+## Open Data Sources
 
-## Setup and Run Steps
+* **Eurostat (`nrg_d_hhq`)**: [Eurostat Data Browser](https://ec.europa.eu/eurostat/databrowser/product/view/nrg_d_hhq) / DOI [`10.2908/nrg_d_hhq`](https://doi.org/10.2908/nrg_d_hhq) (2010–2024 annual household energy consumption by end-use and fuel)
+* **World Bank WDI API v2**: [API Documentation](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation) / [World Bank Open Data](https://data.worldbank.org/)
+* **OSF Benchmark Datasets**: Maier et al. (2022) [`osf.io/svz6e/`](https://osf.io/svz6e/) & Mertens et al. (2022) [`osf.io/ubt9a/`](https://osf.io/ubt9a/)
+* **OpenAlex API / Semantic Scholar / PubMed / Crossref / arXiv / SocArXiv / PsyArXiv** (zero-cost bibliographic retrieval)
 
-```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-Rscript -e "renv::restore()"
-export OPENALEX_API_KEY="your_token"
-python3 src/01_fetch_literature_macro.py && Rscript src/02_run_3level_meta.R
-python3 -m unittest discover -s tests -v && quarto render manuscript/manuscript.qmd
+## Repository Layout
+
+```text
+nudge-scale-up-attenuation/
+├── GEMINI.md                  # Research & reproducibility constitution
+├── CITATION.cff               # Software & citation metadata
+├── config/
+│   └── search_config.yaml     # Externalized PRISMA query, PICOS & open-data config
+├── protocol/
+│   └── proposal.md            # Full research proposal & OSF pre-registration draft
+├── src/                       # Numbered reproducible pipeline scripts (01_*, 02_*, ...)
+├── scripts/                   # Helper & metadata scripts
+├── audited_outputs/
+│   ├── figures/               # Publication-ready 300 DPI figures
+│   └── tables/                # Audited CSV summary tables
+├── manuscript/
+│   ├── _quarto.yml
+│   └── manuscript.qmd         # Single-source manuscript (docx / pdf / tex)
+└── tests/
+    └── test_smoke.py          # Repository & compliance smoke tests
 ```
 
-## Public Sources and Archiving
+## Setup & Verification
 
-- **UN E-Government Survey / EKAP**: Digital-government indicators (EGDI, OSI, TII, HCI, EPI) across 193 UN Member States (2003–2026) retrieved from `https://ekap.desa.un.org/`.
-- **Worldwide Governance Indicators (WGI)**: Six composite governance dimensions (standard statistical units and 0–100 scores, 1996–2025) from *Worldwide Governance Indicators, 2026 Update, World Bank (`https://www.govindicators.org`)*.
-- **Frozen Snapshot Reproduction**: Because live APIs update continuously, attach frozen processed Parquet/CSV files to a tagged GitHub Release or Zenodo archive for exact numerical reproduction.
-- **Double-Blind Anonymization**: Keep double-blind submission builds free of author identifiers by running `python3 scripts/apply_submission_metadata.py` before rendering submission files.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python3 -m unittest discover -s tests -v
+```
