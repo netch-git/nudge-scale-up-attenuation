@@ -6,8 +6,8 @@
 
 **Article Type**: Full Length Article / Research Paper
 
-**Target Journal**: *Energy Policy* / *Journal of Environmental Psychology* (Elsevier, Subscription / Zero-APC Track)  
-**Backup Journals**: *Journal of Behavioral and Experimental Economics* (Elsevier); *Journal of Public Policy* (Cambridge University Press)
+**Target Journal**: *Energy Policy* (Elsevier, Subscription / Zero-APC Track)  
+**Backup Journals**: *Journal of Environmental Psychology* (Elsevier); *Journal of Behavioral and Experimental Economics* (Elsevier); *Journal of Public Policy* (Cambridge University Press)
 
 ---
 
@@ -16,7 +16,7 @@
 - **Author**: Koichi Yamane (Sole Author / Corresponding Author)
 - **Affiliation**: Independent Researcher, Japan
 - **ORCID**: [https://orcid.org/0009-0007-8227-5727](https://orcid.org/0009-0007-8227-5727)
-- **Email**: [Insert corresponding author email before submission]
+- **Email**: ky.netch@gmail.com
 
 ---
 
@@ -33,10 +33,10 @@
 
 ---
 
-## Data, Code, and Pre-Registration Availability
+## Data, Code, and Archive Availability
 
 - **Reproducible Code & Audited Outputs**: `https://github.com/netch-git/nudge-scale-up-attenuation`
-- **OSF Pre-Registration URL**: [Insert OSF registration URL if registered prior to screening]
+- **Frozen Submission Snapshot (v1.0.0)**: `https://github.com/netch-git/nudge-scale-up-attenuation/releases/tag/v1.0.0`
 - **Benchmark Open Datasets**:
   - Mertens et al. (2022): `https://osf.io/ubt9a/`
   - Maier et al. (2022): `https://osf.io/svz6e/`
