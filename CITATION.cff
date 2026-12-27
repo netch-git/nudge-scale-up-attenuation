@@ -8,5 +8,7 @@ authors:
     orcid: "https://orcid.org/0009-0007-8227-5727"
     affiliation: "Independent Researcher, Japan"
 year: 2026
+version: "1.1.1"
+doi: "10.5281/zenodo.25699856"
 license: MIT
 repository-code: "https://github.com/netch-git/nudge-scale-up-attenuation"

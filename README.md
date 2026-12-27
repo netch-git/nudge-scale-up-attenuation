@@ -1,6 +1,7 @@
 # nudge-scale-up-attenuation
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/netch-git/nudge-scale-up-attenuation/blob/main/notebooks/colab_full_pipeline.ipynb)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25699856.svg)](https://doi.org/10.5281/zenodo.25699856)
 
 **Bias-Adjusted Multilevel Meta-Analysis of Choice Architecture Effectiveness and Scale-Up Attenuation Across Household Energy Contexts**
 
@@ -8,7 +9,8 @@
 
 * **Japanese Full Manuscript（日本語版原稿）**: [`manuscript/manuscript_ja.md`](manuscript/manuscript_ja.md)
 * **English Submission Master（英語投稿原稿マスター）**: [`manuscript/manuscript.qmd`](manuscript/manuscript.qmd)
-* **Latest Release / Checklist**: [`v1.1.0`](https://github.com/netch-git/nudge-scale-up-attenuation/releases/tag/v1.1.0)
+* **Zenodo Archive DOI**: [`https://doi.org/10.5281/zenodo.25699856`](https://doi.org/10.5281/zenodo.25699856)
+* **Latest Release / Checklist**: [`v1.1.1`](https://github.com/netch-git/nudge-scale-up-attenuation/releases/tag/v1.1.1)
 * **Origin Archive**: [`netch-git/paper-idea-archive`](https://github.com/netch-git/paper-idea-archive) (`007`)
 * **Base Constitution**: [`netch-git/paper-template`](https://github.com/netch-git/paper-template)
 * **Hands-On Guide**: [`docs/submission_runbook.md`](docs/submission_runbook.md)

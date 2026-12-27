@@ -36,7 +36,8 @@
 ## Data, Code, and Archive Availability
 
 - **Reproducible Code & Audited Outputs**: `https://github.com/netch-git/nudge-scale-up-attenuation`
-- **Frozen Submission Snapshot (v1.0.0)**: `https://github.com/netch-git/nudge-scale-up-attenuation/releases/tag/v1.0.0`
+- **Frozen Submission Snapshot (v1.1.1)**: `https://github.com/netch-git/nudge-scale-up-attenuation/releases/tag/v1.1.1`
+- **Zenodo Archival DOI**: `https://doi.org/10.5281/zenodo.25699856`
 - **Benchmark Open Datasets**:
   - Mertens et al. (2022): `https://osf.io/ubt9a/`
   - Maier et al. (2022): `https://osf.io/svz6e/`
