@@ -313,6 +313,10 @@ Several limitations apply to this synthesis. First, bibliographic retrieval reli
 
 Integrating bias-adjusted multilevel meta-analysis, scale-up meta-regression, and public household energy panels across 482 effect sizes and 227 publications shows that publication selection and scale-up attenuation are distinct, measurable barriers to behavioral policy transfer. Once selection bias is modeled, *Information* and *Assistance* nudges converge near zero on average, whereas *Structure* interventions retain modest positive effects that still attenuate with trial scale. Evidence-based energy conservation policy should therefore prioritize structural choice redesigns, pre-registered large-scale field evaluations, and transparent reporting of null results.
 
+# Declaration of Generative AI and AI-Assisted Technologies in the Manuscript Preparation Process
+
+During the preparation of this work, the author used generative AI tools to assist with pipeline script scaffolding, automated pre-triage of bibliographic metadata, and prose style auditing (checking for clarity, placeholders, and formatting rules). After using these tools, the author reviewed and edited the content as needed and takes full responsibility for the content of the publication.
+
 # References
 
 <!-- Citations are generated automatically from manuscript/references.bib via Citeproc. -->
