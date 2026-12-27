@@ -2,10 +2,13 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/netch-git/nudge-scale-up-attenuation/blob/main/notebooks/colab_full_pipeline.ipynb)
 
-**Choice Architecture Effectiveness and Scale-Up Attenuation: A Publication-Bias-Adjusted Multilevel Meta-Analysis Integrated with Household Energy Consumption Panels**
+**Bias-Adjusted Multilevel Meta-Analysis of Choice Architecture Effectiveness and Scale-Up Attenuation Across Household Energy Contexts**
 
-選択アーキテクチャ（ナッジ）の実効性と「スケールアップ時の効果減衰」：出版バイアス補正付き多層メタ分析と家庭エネルギー消費パネルの統合検証
+選択アーキテクチャ（ナッジ）の実効性と「スケールアップ時の効果減衰」に関する出版バイアス補正付き多層メタ分析および家庭エネルギー消費パネル統合検証
 
+* **Japanese Full Manuscript（日本語版原稿）**: [`manuscript/manuscript_ja.md`](manuscript/manuscript_ja.md)
+* **English Submission Master（英語投稿原稿マスター）**: [`manuscript/manuscript.qmd`](manuscript/manuscript.qmd)
+* **Latest Release / Checklist**: [`v1.1.0`](https://github.com/netch-git/nudge-scale-up-attenuation/releases/tag/v1.1.0)
 * **Origin Archive**: [`netch-git/paper-idea-archive`](https://github.com/netch-git/paper-idea-archive) (`007`)
 * **Base Constitution**: [`netch-git/paper-template`](https://github.com/netch-git/paper-template)
 * **Hands-On Guide**: [`docs/submission_runbook.md`](docs/submission_runbook.md)
@@ -22,9 +25,10 @@ This repository houses a reproducible, zero-survey / zero-experiment research pi
 
 ## Target Journals (Subscription Hybrid / Zero-APC Track)
 
-1. **Energy Policy / Journal of Environmental Psychology** (Elsevier / Hybrid OA, $0 subscription track)
-2. **Journal of Behavioral and Experimental Economics** (Elsevier / Hybrid OA, $0 subscription track)
-3. **Journal of Public Policy** (Cambridge University Press / Hybrid OA, $0 subscription track)
+1. **Energy Policy** (Elsevier / Primary Target / Hybrid OA, $0 subscription track)
+2. **Journal of Environmental Psychology** (Elsevier / Backup / Hybrid OA, $0 subscription track)
+3. **Journal of Behavioral and Experimental Economics** (Elsevier / Hybrid OA, $0 subscription track)
+4. **Journal of Public Policy** (Cambridge University Press / Hybrid OA, $0 subscription track)
 
 ## Hands-On Workflow (Deep Research + Google Colab)
 
@@ -76,8 +80,9 @@ nudge-scale-up-attenuation/
 │   └── tables/                            # Audited CSV tables
 ├── manuscript/
 │   ├── _quarto.yml
-│   ├── references.bib                     # 22 API-verified DOI references
-│   ├── manuscript.qmd                     # Single-source manuscript (blind default)
+│   ├── references.bib                     # 28 API-verified DOI references
+│   ├── manuscript.qmd                     # Single-source English manuscript (blind default)
+│   ├── manuscript_ja.md                   # Full Japanese manuscript translation
 │   ├── highlights.md                      # 4 Elsevier highlights (<= 85 chars)
 │   ├── title_page.md                      # Non-anonymous title page & disclosures
 │   └── cover_letter.md                    # Submission cover letter

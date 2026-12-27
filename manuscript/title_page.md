@@ -1,6 +1,6 @@
 # Title Page (Separate Non-Anonymous File for Editorial Manager)
 
-**Title**: Choice Architecture Effectiveness and Scale-Up Attenuation: A Publication-Bias-Adjusted Multilevel Meta-Analysis Integrated with Household Energy Consumption Panels
+**Title**: Bias-Adjusted Multilevel Meta-Analysis of Choice Architecture Effectiveness and Scale-Up Attenuation Across Household Energy Contexts
 
 **Running Head**: Choice Architecture and Scale-Up Attenuation
 

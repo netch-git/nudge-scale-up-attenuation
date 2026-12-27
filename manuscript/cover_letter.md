@@ -7,7 +7,7 @@ To the Editor-in-Chief,
 
 Dear Editor,
 
-Please find enclosed my manuscript entitled **"Choice Architecture Effectiveness and Scale-Up Attenuation: A Publication-Bias-Adjusted Multilevel Meta-Analysis Integrated with Household Energy Consumption Panels"** for consideration as a Research Article (subscription publishing track).
+Please find enclosed my manuscript entitled **"Bias-Adjusted Multilevel Meta-Analysis of Choice Architecture Effectiveness and Scale-Up Attenuation Across Household Energy Contexts"** for consideration as a Research Article (subscription publishing track).
 
 Recent debates in behavioral policy highlight two distinct threats to estimating real-world nudge effectiveness: severe publication selection bias across small studies and effect attenuation when interventions move from academic pilots to large-scale government or utility trials. Existing reanalyses examine these statistical issues largely in isolation from the energy-policy contexts in which household interventions operate.
 

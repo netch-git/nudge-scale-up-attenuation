@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this repository or template, please cite it using the metadata below."
-title: "Choice Architecture Effectiveness and Scale-Up Attenuation: A Publication-Bias-Adjusted Multilevel Meta-Analysis Integrated with Household Energy Consumption Panels"
+title: "Bias-Adjusted Multilevel Meta-Analysis of Choice Architecture Effectiveness and Scale-Up Attenuation Across Household Energy Contexts"
 type: software
 authors:
   - family-names: Yamane

@@ -46,7 +46,7 @@ def build_results_markdown(tables_dir: Path, figures_dir: Path) -> str:
         ("Table 3. Three-Level REML (CR2) and Publication-Bias-Adjusted Estimates (RQ1)", "rq1_multilevel_bias_adjusted.csv", None),
         ("Table 4. Publication Bias Diagnostics (Egger, PET-PEESE, Vevea-Hedges, RoBMA)", "publication_bias_tests.csv", None),
         ("Table 5. Scale-Up Attenuation Meta-Regressions (RQ2)", "rq2_scale_up_attenuation.csv", None),
-        ("Table 6. Cross-Level Household Energy and Macro Moderation (RQ3)", "rq3_macro_energy_moderation.csv", 30),
+        ("Table 6. Cross-Level Household Energy and Macro Moderation (RQ3, Slopes Only)", "rq3_macro_energy_moderation.csv", None),
         ("Table 7. Study-Level Leave-One-Out Sensitivity (Top 15 Most Influential)", "leave_one_out_sensitivity.csv", 15),
     ]
 
@@ -55,6 +55,8 @@ def build_results_markdown(tables_dir: Path, figures_dir: Path) -> str:
         sections.append(f"## {title}\n")
         if fpath.exists():
             df = pd.read_csv(fpath)
+            if fname == "rq3_macro_energy_moderation.csv" and "term" in df.columns:
+                df = df[df["term"] != "intrcpt"].copy()
             sections.append(f"Source file: `audited_outputs/tables/{fname}`.\n")
             sections.append(df_to_markdown_table(df, max_rows=limit))
         else:

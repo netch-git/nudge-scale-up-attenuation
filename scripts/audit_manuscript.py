@@ -55,6 +55,9 @@ BOILERPLATE_TERMS = [
     "bridges the gap",
     "sheds new light",
     "shed light on",
+    "valuable insights",
+    "actionable insights",
+    "pave the way",
     "together, these findings",
     "address these gaps",
     "persistent paradox",
@@ -69,6 +72,28 @@ BOILERPLATE_TERMS = [
     "multifaceted",
     "underscore the importance",
 ]
+
+HIDDEN_TELL_TERMS = [
+    "moreover",
+    "furthermore",
+    "additionally",
+    "tapestry",
+    "nuanced",
+    "multifaceted",
+    "foster",
+    "landscape",
+    "interplay",
+    "imperative",
+    "illuminating",
+    "yet little is known",
+    "at the same time",
+    "meanwhile",
+    "in this sense",
+    "practical lesson is straightforward",
+]
+
+TWO_PART_TITLE_RE = re.compile(r"[:\u2014\u2013]|\s-\s")
+WE_OUR_RE = re.compile(r"\b(?:we|our|ours)\b", flags=re.IGNORECASE)
 
 COPULA_FLOOR_PER_100W = 1.40
 
@@ -135,9 +160,22 @@ def audit_text(
     """Return list of audit errors (empty list means PASS)."""
     errors: list[str] = []
     meta, body = split_frontmatter(qmd_text)
+    title = str(meta.get("title") or "").strip()
     abstract = str(meta.get("abstract") or "").strip()
+    # Strip auto-injected audited results tables when scanning prose-only tells and pronouns
+    body_prose = re.sub(
+        r"<!-- BEGIN_AUDITED_RESULTS -->.*?<!-- END_AUDITED_RESULTS -->",
+        " ",
+        body,
+        flags=re.DOTALL,
+    )
     combined = abstract + "\n" + body
+    prose_combined = abstract + "\n" + body_prose
     low_text = combined.lower()
+    low_prose = prose_combined.lower()
+
+    if title and TWO_PART_TITLE_RE.search(title):
+        errors.append(f"Two-part title (colon/dash) detected in YAML title: '{title}'")
 
     for pat in PLACEHOLDER_PATTERNS:
         matches = re.findall(pat, qmd_text)
@@ -150,6 +188,14 @@ def audit_text(
     for term in BOILERPLATE_TERMS:
         if re.search(r"\b" + re.escape(term) + r"\b", low_text):
             errors.append(f"Boilerplate / AI cliche term detected: '{term}'")
+
+    for term in HIDDEN_TELL_TERMS:
+        if re.search(r"\b" + re.escape(term) + r"\b", low_prose):
+            errors.append(f"Hidden AI syntactic tell detected: '{term}'")
+
+    we_hits = WE_OUR_RE.findall(prose_combined)
+    if we_hits:
+        errors.append(f"First-person plural pronoun(s) in single-author prose ({len(we_hits)}x): {sorted(set(w.lower() for w in we_hits))}")
 
     abs_wc = count_words(abstract)
     if abs_wc > abstract_max_words:

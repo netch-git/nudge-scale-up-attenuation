@@ -1,6 +1,6 @@
 ---
-title: 'Choice Architecture Effectiveness and Scale-Up Attenuation: A Publication-Bias-Adjusted
-  Multilevel Meta-Analysis Integrated with Household Energy Consumption Panels'
+title: Bias-Adjusted Multilevel Meta-Analysis of Choice Architecture Effectiveness
+  and Scale-Up Attenuation Across Household Energy Contexts
 subtitle: Anonymized Manuscript for Double-Anonymous Peer Review
 author:
 - name: Anonymous Author(s)
@@ -28,6 +28,13 @@ abstract: 'Policy debates over behavioral nudging center on two empirical questi
   with larger effects.
 
   '
+keywords:
+- Choice architecture
+- Behavioral nudges
+- Publication bias
+- Scale-up attenuation
+- Household energy conservation
+- Multilevel meta-analysis
 format:
   docx:
     number-sections: true
@@ -36,6 +43,9 @@ format:
     keep-tex: true
     number-sections: true
 ---
+
+**Keywords:** Choice architecture; Behavioral nudges; Publication bias; Scale-up attenuation; Household energy conservation; Multilevel meta-analysis  
+**JEL Classification:** D91; Q41; Q48; Q54
 
 # Introduction
 
@@ -201,42 +211,48 @@ Source file: `audited_outputs/tables/rq2_scale_up_attenuation.csv`.
 | M7_FieldOnly_logN_context | study_id | log_n | 168 | 168 | 362 | -0.0572 | 0.0205 | -2.795 | 15.1 | 0.01356 |
 | M7_FieldOnly_logN_context | study_id | is_large_scale | 168 | 168 | 362 | -0.0505 | 0.079 | -0.639 | 22.5 | 0.5291 |
 
-## Table 6. Cross-Level Household Energy and Macro Moderation (RQ3)
+## Table 6. Cross-Level Household Energy and Macro Moderation (RQ3, Slopes Only)
 
 Source file: `audited_outputs/tables/rq3_macro_energy_moderation.csv`.
 
 | model | cluster_by | term | n_studies | n_clusters | n_effects | beta | cr2_se | t_stat | df_satt | p_cr2 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| All_eurostat_fossil_share | study_id | intrcpt | 37 | 37 | 66 | 0.5974 | 0.1732 | 3.449 | 10.7 | 0.005673 |
 | All_eurostat_fossil_share | study_id | eurostat_fossil_share | 37 | 37 | 66 | 0.3032 | 0.2116 | 1.433 | 6.0 | 0.202 |
 | All_eurostat_fossil_share | study_id | log_n | 37 | 37 | 66 | -0.0797 | 0.0243 | -3.277 | 9.2 | 0.009315 |
-| Env_eurostat_fossil_share | study_id | intrcpt | 10 | 10 | 18 | 0.606 | 0.2318 | 2.614 | 4.7 | 0.05083 |
 | Env_eurostat_fossil_share | study_id | eurostat_fossil_share | 10 | 10 | 18 | 0.1472 | 0.1842 | 0.799 | 2.8 | 0.4869 |
 | Env_eurostat_fossil_share | study_id | log_n | 10 | 10 | 18 | -0.0581 | 0.0364 | -1.597 | 4.3 | 0.1802 |
-| All_eurostat_space_heating_share | study_id | intrcpt | 37 | 37 | 66 | 0.4529 | 0.1566 | 2.893 | 3.5 | 0.05264 |
 | All_eurostat_space_heating_share | study_id | eurostat_space_heating_share | 37 | 37 | 66 | 0.5755 | 0.2283 | 2.52 | 2.6 | 0.09845 |
 | All_eurostat_space_heating_share | study_id | log_n | 37 | 37 | 66 | -0.0863 | 0.0259 | -3.335 | 9.6 | 0.007953 |
-| Env_eurostat_space_heating_share | study_id | intrcpt | 10 | 10 | 18 | -0.1949 | 0.7165 | -0.272 | 3.5 | 0.8011 |
 | Env_eurostat_space_heating_share | study_id | eurostat_space_heating_share | 10 | 10 | 18 | 1.3239 | 1.0547 | 1.255 | 3.6 | 0.2854 |
 | Env_eurostat_space_heating_share | study_id | log_n | 10 | 10 | 18 | -0.0542 | 0.035 | -1.55 | 4.1 | 0.195 |
-| All_eurostat_elec_share | study_id | intrcpt | 37 | 37 | 66 | 0.944 | 0.2216 | 4.259 | 15.0 | 0.0006825 |
 | All_eurostat_elec_share | study_id | eurostat_elec_share | 37 | 37 | 66 | -0.6655 | 0.3973 | -1.675 | 7.9 | 0.1328 |
 | All_eurostat_elec_share | study_id | log_n | 37 | 37 | 66 | -0.0802 | 0.0235 | -3.417 | 9.2 | 0.007384 |
-| Env_eurostat_elec_share | study_id | intrcpt | 10 | 10 | 18 | 0.7979 | 0.2524 | 3.161 | 3.7 | 0.03771 |
 | Env_eurostat_elec_share | study_id | eurostat_elec_share | 10 | 10 | 18 | -0.491 | 0.4404 | -1.115 | 3.7 | 0.3328 |
 | Env_eurostat_elec_share | study_id | log_n | 10 | 10 | 18 | -0.0565 | 0.0344 | -1.642 | 4.2 | 0.1732 |
-| All_eurostat_renewable_share | study_id | intrcpt | 37 | 37 | 66 | 0.8661 | 0.1964 | 4.409 | 14.6 | 0.0005431 |
 | All_eurostat_renewable_share | study_id | eurostat_renewable_share | 37 | 37 | 66 | -1.0062 | 0.4607 | -2.184 | 6.2 | 0.0699 |
 | All_eurostat_renewable_share | study_id | log_n | 37 | 37 | 66 | -0.0763 | 0.0252 | -3.022 | 9.4 | 0.01382 |
-| Env_eurostat_renewable_share | study_id | intrcpt | 10 | 10 | 18 | 0.3894 | 0.3545 | 1.098 | 4.1 | 0.332 |
 | Env_eurostat_renewable_share | study_id | eurostat_renewable_share | 10 | 10 | 18 | 1.2347 | 1.1658 | 1.059 | 3.3 | 0.3604 |
 | Env_eurostat_renewable_share | study_id | log_n | 10 | 10 | 18 | -0.0403 | 0.0374 | -1.078 | 3.9 | 0.3426 |
-| All_wdi_fossil_share_pct | study_id | intrcpt | 150 | 150 | 320 | 0.6278 | 0.1327 | 4.732 | 10.7 | 0.0006632 |
 | All_wdi_fossil_share_pct | study_id | wdi_fossil_share_pct | 150 | 150 | 320 | 0.0032 | 0.0013 | 2.519 | 7.4 | 0.03808 |
 | All_wdi_fossil_share_pct | study_id | log_n | 150 | 150 | 320 | -0.0874 | 0.0184 | -4.748 | 13.7 | 0.0003302 |
-| Env_wdi_fossil_share_pct | study_id | intrcpt | 34 | 34 | 68 | 0.4622 | 0.1638 | 2.822 | 5.4 | 0.03376 |
 | Env_wdi_fossil_share_pct | study_id | wdi_fossil_share_pct | 34 | 34 | 68 | 0.0033 | 0.0017 | 1.967 | 5.1 | 0.1048 |
 | Env_wdi_fossil_share_pct | study_id | log_n | 34 | 34 | 68 | -0.06 | 0.0224 | -2.676 | 5.0 | 0.0438 |
+| All_wdi_elec_kwh_pc_log | study_id | wdi_elec_kwh_pc_log | 150 | 150 | 320 | 0.1023 | 0.0361 | 2.834 | 5.1 | 0.03536 |
+| All_wdi_elec_kwh_pc_log | study_id | log_n | 150 | 150 | 320 | -0.0867 | 0.0181 | -4.782 | 13.6 | 0.0003181 |
+| Env_wdi_elec_kwh_pc_log | study_id | wdi_elec_kwh_pc_log | 34 | 34 | 68 | 0.1462 | 0.0864 | 1.692 | 13.2 | 0.1141 |
+| Env_wdi_elec_kwh_pc_log | study_id | log_n | 34 | 34 | 68 | -0.0561 | 0.0217 | -2.587 | 4.7 | 0.05182 |
+| All_wdi_gdp_ppp_pc_log | study_id | wdi_gdp_ppp_pc_log | 150 | 150 | 320 | 0.0922 | 0.0415 | 2.222 | 3.0 | 0.1126 |
+| All_wdi_gdp_ppp_pc_log | study_id | log_n | 150 | 150 | 320 | -0.0868 | 0.0187 | -4.63 | 13.5 | 0.0004249 |
+| Env_wdi_gdp_ppp_pc_log | study_id | wdi_gdp_ppp_pc_log | 34 | 34 | 68 | -0.1551 | 0.0476 | -3.258 | 2.7 | 0.05492 |
+| Env_wdi_gdp_ppp_pc_log | study_id | log_n | 34 | 34 | 68 | -0.0502 | 0.0222 | -2.266 | 4.9 | 0.07354 |
+| All_wdi_energy_intensity | study_id | wdi_energy_intensity | 148 | 148 | 314 | 0.0547 | 0.019 | 2.874 | 30.4 | 0.007331 |
+| All_wdi_energy_intensity | study_id | log_n | 148 | 148 | 314 | -0.088 | 0.0184 | -4.786 | 13.7 | 0.0003077 |
+| Env_wdi_energy_intensity | study_id | wdi_energy_intensity | 32 | 32 | 62 | 0.0676 | 0.03 | 2.249 | 10.8 | 0.04642 |
+| Env_wdi_energy_intensity | study_id | log_n | 32 | 32 | 62 | -0.0465 | 0.0196 | -2.375 | 4.5 | 0.06924 |
+| All_post_2022_energy_crisis | study_id | post_2022_energy_crisis | 227 | 227 | 482 | -0.0634 | 0.0658 | -0.964 | 13.1 | 0.3524 |
+| All_post_2022_energy_crisis | study_id | log_n | 227 | 227 | 482 | -0.0733 | 0.0143 | -5.12 | 22.4 | 3.719e-05 |
+| Env_post_2022_energy_crisis | study_id | post_2022_energy_crisis | 54 | 54 | 111 | -0.1365 | 0.0897 | -1.522 | 19.0 | 0.1446 |
+| Env_post_2022_energy_crisis | study_id | log_n | 54 | 54 | 111 | -0.0248 | 0.03 | -0.829 | 8.5 | 0.4296 |
 
 ## Table 7. Study-Level Leave-One-Out Sensitivity (Top 15 Most Influential)
 
@@ -279,6 +295,15 @@ This study separates two mechanisms that are often conflated in behavioral polic
 Consistent with H1, publication bias accounts for nearly all of the apparent average effect of *Information* and *Assistance* interventions in the integrated archive, where RoBMA Bayes factors favor the null ($\text{BF}_{01} = 4.325$ and $11.06$). This pattern aligns with recent large-scale null field trials in worksite cafeterias and online climate campaigns [@luick2025ecolabels; @coker2025norms; @leon2024climate]. By contrast, *Structure* interventions that alter choice defaults, friction, or shelf architecture maintain a positive bias-adjusted posterior mean ($g_{\text{RoBMA}} = 0.1882$), echoing real-world gains from menu repositioning and friction-reduction designs [@katare2024labels; @ebeling2015domestic; @jachimowicz2019when].
 
 Consistent with H2, effect sizes attenuate reliably as study sample sizes expand ($\beta_{\log N} = -0.0741$, $p = 2.822 \times 10^{-5}$), and this gradient holds even when laboratory experiments are excluded ($\beta_{\log N} = -0.0572$, $p = 0.01356$). In environmental interventions specifically, large-scale administrative and corporate trials yield $0.2466$ Hedges' $g$ smaller effects than academic pilots after controlling for sample size, reinforcing the need to treat pilot percentage savings as upper bounds [@allcott2014short; @andor2020social]. For RQ3 (H3), national fossil-fuel share, electricity consumption per capita, and primary energy intensity show positive moderation across macro-linked trials, indicating that structural baseline energy demand conditions behavioral responsiveness, whereas European Eurostat `nrg_d_hhq` subsets remain underpowered ($k = 18$ environmental contrasts).
+
+## Policy Implications for Energy Transitions
+
+Four operational guidelines follow directly from the audited estimates for energy ministries, utility regulators, and municipal demand-side management programs.
+
+1. Structural defaults and friction-reduction tools are the preferred primary lever. Because *Information* ($g_{\text{RoBMA}} = 0.0145$, $\text{BF}_{01} = 4.325$) and *Assistance* ($g_{\text{RoBMA}} = 0.0047$, $\text{BF}_{01} = 11.06$) averages collapse near zero under selection adjustment, standalone feedback cards or normative mailers are weak substitutes for opt-out green tariffs, default thermostat settings, or lower-friction enrollment flows (*Structure* $g_{\text{RoBMA}} = 0.1882$). Where informational prompts are retained, they are best paired with structural redesign rather than deployed in isolation.
+2. Cost-benefit forecasts for national rollouts require an explicit scale-up discount. Moving from an academic pilot of $N = 160$ (the integrated median) to a utility cohort of $N = 8{,}009$ (the large-scale median) represents a difference of $\Delta \log N \approx 3.91$, which corresponds to an expected attenuation of roughly $0.29$ Hedges' $g$ under the pooled slope ($\beta = -0.0741$, $p = 2.822 \times 10^{-5}$). Within the *Environment* domain, large-scale institutional trials are an additional $0.2466$ Hedges' $g$ lower ($p = 0.02481$) than academic pilots at comparable sample sizes. Planning budgets that extrapolate unadjusted pilot percentage savings risk systematic over-estimation of realized kilowatt-hour reductions.
+3. Program targeting can account for structural baseline energy demand. Across macro-linked trials ($k = 320$), higher national primary energy intensity ($\beta = 0.0547$, $p = 0.007331$ overall; $\beta = 0.0676$, $p = 0.04642$ in *Environment*), fossil-fuel share ($\beta = 0.0032$, $p = 0.03808$), and per-capita electricity use ($\beta = 0.1023$, $p = 0.03536$) are associated with larger standardized behavioral shifts. Regions with higher baseline fossil intensity hold wider conservation headroom when structural choice architecture accompanies pricing or efficiency mandates.
+4. Pre-registration and mandatory disclosure of null trials are essential public-evidence standards. Extreme RoBMA bias evidence ($\text{BF}_{\text{pb}} = \infty$) indicates that selective reporting inflates perceived policy efficacy across the literature. Funding agencies that commission utility or municipal field trials can require prospective trial registration, open analytic code, and public posting of null outcomes as conditions of award, following recent registered-report and worksite cafeteria null releases [@leon2024climate; @luick2025ecolabels; @coker2025norms].
 
 ## Limitations
 
