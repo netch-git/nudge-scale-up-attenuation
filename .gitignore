@@ -10,6 +10,7 @@ literature/pdfs/*
 .env
 .env.*
 !.env.example
+.licenses/
 
 # Python
 .venv/

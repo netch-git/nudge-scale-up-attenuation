@@ -1,0 +1,15 @@
+indicator,n_rows,n_non_missing,coverage_pct,n_countries,year_min,year_max,retrieved_at_utc
+eurostat_hh_total_tj,4603,454,9.86,39,2010,2024,2026-12-26T20:23:24Z
+eurostat_space_heating_share,4603,454,9.86,39,2010,2024,2026-12-26T20:23:24Z
+eurostat_water_heating_share,4603,454,9.86,39,2010,2024,2026-12-26T20:23:24Z
+eurostat_appliances_lighting_share,4603,454,9.86,39,2010,2024,2026-12-26T20:23:24Z
+eurostat_fossil_share,4603,454,9.86,39,2010,2024,2026-12-26T20:23:24Z
+eurostat_elec_share,4603,454,9.86,39,2010,2024,2026-12-26T20:23:24Z
+eurostat_renewable_share,4603,454,9.86,39,2010,2024,2026-12-26T20:23:24Z
+wdi_gdp_ppp_pc,4603,4357,94.66,243,2008,2025,2026-12-26T20:23:24Z
+wdi_elec_kwh_pc,4603,3269,71.02,190,2008,2025,2026-12-26T20:23:24Z
+wdi_fossil_share_pct,4603,3267,70.98,193,2008,2024,2026-12-26T20:23:24Z
+wdi_renewable_share_pct,4603,3603,78.28,256,2008,2022,2026-12-26T20:23:24Z
+wdi_energy_intensity,4603,3548,77.08,245,2008,2022,2026-12-26T20:23:24Z
+wdi_gdp_ppp_pc_log,4603,4357,94.66,243,2008,2025,2026-12-26T20:23:24Z
+wdi_elec_kwh_pc_log,4603,3265,70.93,190,2008,2025,2026-12-26T20:23:24Z

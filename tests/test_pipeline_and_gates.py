@@ -96,7 +96,7 @@ class TestConvertersAndDryRun(unittest.TestCase):
         )
         out = proc.stdout
         self.assertIn("filter = publication_year:2022-2026", out)
-        self.assertIn("select = id,doi,title", out)
+        self.assertIn("select = id,doi,ids,title", out)
         self.assertNotIn("&search=", out)
         self.assertNotIn("?search=", out)
 
@@ -282,5 +282,45 @@ class TestSyntheticEndToEndPipeline(unittest.TestCase):
         self.assertEqual(errs, [], f"Blind audit errors: {errs}")
 
 
+class TestAuditedOutputsAndStrictGate(unittest.TestCase):
+    def test_audited_tables_and_figures_present(self) -> None:
+        tables_dir = REPO_ROOT / "audited_outputs" / "tables"
+        figs_dir = REPO_ROOT / "audited_outputs" / "figures"
+        expected_tables = (
+            "doi_retraction_audit.csv",
+            "macro_panel_coverage.csv",
+            "prisma_flow_counts.csv",
+            "coding_reliability.csv",
+            "sample_descriptives.csv",
+            "rq1_multilevel_bias_adjusted.csv",
+            "publication_bias_tests.csv",
+            "rq2_scale_up_attenuation.csv",
+            "rq3_macro_energy_moderation.csv",
+            "leave_one_out_sensitivity.csv",
+        )
+        for tbl in expected_tables:
+            tp = tables_dir / tbl
+            self.assertTrue(tp.is_file(), f"Missing audited table: {tbl}")
+            df = pd.read_csv(tp)
+            self.assertGreater(len(df), 0, f"Audited table is empty: {tbl}")
+
+        for fig in (
+            "fig1_intervention_bias_forest.png",
+            "fig2_contour_enhanced_funnel.png",
+            "fig3_scale_up_attenuation.png",
+            "fig4_macro_energy_moderation.png",
+        ):
+            fp = figs_dir / fig
+            self.assertTrue(fp.is_file() and fp.stat().st_size > 20000, f"Missing or tiny PNG figure: {fig}")
+
+    def test_strict_blind_manuscript_audit(self) -> None:
+        qmd = (REPO_ROOT / "manuscript" / "manuscript.qmd").read_text(encoding="utf-8")
+        acfg = yaml.safe_load((REPO_ROOT / "config" / "author_metadata.yaml").read_text(encoding="utf-8"))
+        sensitive = list(acfg["sensitive_tokens"])
+        errs = audit_text(qmd, blind=True, pre_colab=False, sensitive_tokens=sensitive, repo_root=REPO_ROOT)
+        self.assertEqual(errs, [], f"Strict blind audit failed: {errs}")
+
+
 if __name__ == "__main__":
     unittest.main()
+

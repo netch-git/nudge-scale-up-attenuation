@@ -1,6 +1,6 @@
 # Highlights
 
-- Separates publication bias from scale-up attenuation in behavioral nudging
-- Replicates pre-2022 benchmarks and adds 2022–2026 energy field trials
-- Uses 3-level REML, CR2 errors, selection models, and RoBMA averaging
-- Links study country-years to Eurostat nrg_d_hhq and World Bank WDI panels
+- Integrates 447 pre-2022 effects with 35 new 2022-2026 field RCT contrasts (k=482)
+- Publication bias erases Information (g=0.015) and Assistance (g=0.005) averages
+- Structural nudges retain modest bias-adjusted effects (RoBMA g=0.188, BF10=1.81)
+- Effect sizes attenuate with log(N) (beta=-0.074) and large environmental scale-up

@@ -1,0 +1,12 @@
+{
+  "timestamp_utc": "2026-12-26T20:23:04Z",
+  "mode": "full",
+  "http_status": 200,
+  "endpoint": "https://api.openalex.org/works",
+  "filter": "publication_year:2022-2026,type:article|preprint,is_retracted:false,title_and_abstract.search:(\"nudge\" OR \"choice architecture\" OR \"default option\" OR \"social norm\" OR \"behavioral intervention\") AND (\"energy conservation\" OR \"electricity\" OR \"pro-environmental\" OR \"carbon\" OR \"recycling\") AND (\"field experiment\" OR \"RCT\" OR \"randomized controlled trial\" OR \"scale\")",
+  "select": "id,doi,ids,title,publication_year,authorships,primary_location,cited_by_count,open_access,type,is_retracted",
+  "total_available_openalex": 303,
+  "records_retrieved": 303,
+  "pages_fetched": 2,
+  "api_key_configured": true
+}

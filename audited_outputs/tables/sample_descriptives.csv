@@ -1,0 +1,14 @@
+group,n_studies,n_effects,median_n,mean_g,sd_g,pct_with_macro
+All Combined,227,482,160.0,0.4341,0.4853,66.4
+Wave: benchmark_pre2022,212,447,155.0,0.4441,0.4953,63.8
+Wave: extension_2022_2026,15,35,474.0,0.3061,0.3108,100.0
+Intervention: Information,78,155,183.0,0.2649,0.3157,63.9
+Intervention: Assistance,50,97,325.0,0.2441,0.297,68.0
+Intervention: Structure,115,230,122.0,0.6282,0.5642,67.4
+Domain: Environment,54,111,168.0,0.4056,0.36,61.3
+Context: academic_pilot,200,411,124.0,0.4904,0.4967,66.9
+Context: large_scale_government_or_utility,30,71,8009.0,0.1079,0.2163,63.4
+Setting: conventional_lab,69,120,80.5,0.5738,0.5522,61.7
+Setting: artefactual_field,65,156,199.0,0.4038,0.3724,76.9
+Setting: framed_field,52,87,113.0,0.4953,0.483,51.7
+Setting: natural_field,60,119,1417.0,0.2881,0.5051,68.1

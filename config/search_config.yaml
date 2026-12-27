@@ -27,7 +27,7 @@ literature_search:
   publication_year_min: 2010
   publication_year_max: 2026
   extension_year_min: 2022
-  openalex_select_fields: "id,doi,title,publication_year,authorships,primary_location,cited_by_count,open_access,type,is_retracted"
+  openalex_select_fields: "id,doi,ids,title,publication_year,authorships,primary_location,cited_by_count,open_access,type,is_retracted"
   openalex_filter_clause: '("nudge" OR "choice architecture" OR "default option" OR "social norm" OR "behavioral intervention") AND ("energy conservation" OR "electricity" OR "pro-environmental" OR "carbon" OR "recycling") AND ("field experiment" OR "RCT" OR "randomized controlled trial" OR "scale")'
   databases:
     - "OpenAlex API (filter + select; OPENALEX_API_KEY)"

@@ -125,6 +125,15 @@ def fetch_openalex_works(
             loc = w.get("primary_location") or {}
             src = loc.get("source") or {}
             oa = w.get("open_access") or {}
+            ids = w.get("ids") or {}
+            pmcid_raw = str(ids.get("pmcid") or "")
+            pmcid = ""
+            if pmcid_raw:
+                pmcid_digits = "".join(ch for ch in pmcid_raw.split("/")[-1] if ch.isdigit())
+                if pmcid_digits:
+                    pmcid = f"PMC{pmcid_digits}"
+            pmid_raw = str(ids.get("pmid") or "")
+            pmid = pmid_raw.split("/")[-1] if pmid_raw else ""
             authors = [
                 a.get("author", {}).get("display_name", "")
                 for a in (w.get("authorships") or [])
@@ -134,6 +143,9 @@ def fetch_openalex_works(
                 {
                     "openalex_id": oid,
                     "doi": doi,
+                    "pmcid": pmcid,
+                    "pmid": pmid,
+                    "source_db": "openalex",
                     "title": (w.get("title") or "").strip(),
                     "publication_year": w.get("publication_year"),
                     "type": w.get("type", ""),

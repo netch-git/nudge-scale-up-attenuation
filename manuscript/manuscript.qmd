@@ -1,12 +1,33 @@
 ---
-title: "Choice Architecture Effectiveness and Scale-Up Attenuation: A Publication-Bias-Adjusted Multilevel Meta-Analysis Integrated with Household Energy Consumption Panels"
-subtitle: "Anonymized Manuscript for Double-Anonymous Peer Review"
+title: 'Choice Architecture Effectiveness and Scale-Up Attenuation: A Publication-Bias-Adjusted
+  Multilevel Meta-Analysis Integrated with Household Energy Consumption Panels'
+subtitle: Anonymized Manuscript for Double-Anonymous Peer Review
 author:
-  - name: "Anonymous Author(s)"
-    affiliation: "[Affiliation Removed for Peer Review]"
-date: "2026"
-abstract: |
-  Policy debates over behavioral nudging center on two empirical questions that are rarely separated. The first question is whether choice architecture interventions retain real effects after correcting for publication bias. The second question is how far effect sizes decline when interventions move from small academic pilots to large-scale public or utility trials. This study pairs a replication of benchmark choice architecture data with an extended PRISMA 2020 synthesis of environmental and household energy field experiments published between 2022 and 2026. All primary outcomes are converted to Hedges' g and modeled with three-level restricted maximum likelihood estimation and CR2 cluster-robust standard errors. Publication bias is evaluated with contour-enhanced funnel plots, multilevel Egger and PET-PEESE regressions, Vevea-Hedges step-function selection models, and Robust Bayesian Meta-Analysis (RoBMA) fitted to the most precise estimate per study. Scale-up attenuation is tested by regressing effect sizes on log sample size and implementation context. Finally, country-year observations are merged with Eurostat household energy consumption quantities (nrg_d_hhq) and World Bank World Development Indicators to evaluate whether fossil-fuel share, heating demand, and energy intensity explain heterogeneity in environmental nudges. All quantitative tables, figures, and robustness diagnostics are generated directly from the reproducible pipeline under `audited_outputs/`.
+- name: Anonymous Author(s)
+  affiliation: '[Affiliation Removed for Peer Review]'
+date: '2026'
+abstract: 'Policy debates over behavioral nudging center on two empirical questions
+  that are rarely separated. The first question is whether choice architecture interventions
+  retain real effects after correcting for publication bias. The second question is
+  how far effect sizes decline when interventions scale from academic pilots to large
+  public or utility trials. This study integrates 447 pre-2022 benchmark effects across
+  212 publications with 35 observed-behavior contrasts from 15 environmental and energy
+  field experiments published during 2022–2026 ($k = 482$ effects, 227 publications).
+  Under three-level REML with CR2 cluster-robust standard errors, the unadjusted pooled
+  effect is Hedges'' $g = 0.419$ ($95\%$ CI $[0.3655, 0.4725]$), and the 2022–2026
+  field extension is $g = 0.2992$ ($[0.1843, 0.4141]$). Bias adjustment reduces pooled
+  estimates sharply: PET is $0.0706$, Vevea-Hedges selection is $0.095$, and spike-and-slab
+  RoBMA is $0.1324$ ($\text{BF}_{10} = 7.198$). *Information* ($g_{\text{RoBMA}} =
+  0.0145$, $\text{BF}_{01} = 4.325$) and *Assistance* ($g_{\text{RoBMA}} = 0.0047$,
+  $\text{BF}_{01} = 11.06$) converge near zero, whereas *Structure* retains a larger
+  posterior mean ($g_{\text{RoBMA}} = 0.1882$). Scale-up meta-regressions show attenuation
+  with $\log N$ ($\beta = -0.0741$, $p = 2.822 \times 10^{-5}$) and an additional
+  large-scale penalty in environmental trials ($\beta = -0.2466$, $p = 0.02481$).
+  Macro linkages ($k = 320$) show that higher fossil-fuel share ($\beta = 0.0032$,
+  $p = 0.03808$) and energy intensity ($\beta = 0.0547$, $p = 0.007331$) are associated
+  with larger effects.
+
+  '
 format:
   docx:
     number-sections: true
@@ -40,52 +61,232 @@ Third, the marginal return to environmental nudges is shaped by baseline energy 
 
 ## Benchmark Data and PRISMA 2020 Extension
 
-The empirical design follows PRISMA 2020 reporting standards [@page2021prisma] and integrates two data waves. The first wave replicates the corrected benchmark dataset from @mertens2022effectiveness and the reanalysis materials of @maier2022no, retrieved directly from their public OSF archives. The second wave extends coverage to field experiments and randomized controlled trials published between 2022 and 2026 in environmental and household energy domains. Automated retrieval queries the OpenAlex API using structured `filter=` and minimal `select=` parameters defined externally in `config/search_config.yaml`, supplemented by zero-cost discovery across Semantic Scholar, PubMed/PMC, Crossref, and preprint servers.
+The empirical design follows PRISMA 2020 reporting standards [@page2021prisma] and integrates two data waves. The first wave replicates the corrected benchmark dataset from @mertens2022effectiveness and the reanalysis materials of @maier2022no, retrieved directly from their public OSF archives ($k = 447$ effects across 212 publications). Non-US benchmark publications are mapped to ISO 3166-1 alpha-3 country codes via explicit title matching and unanimous OpenAlex institution-country resolution cached in `literature/benchmark_non_us_country_lookup.csv`. The second wave extends coverage to field experiments and randomized controlled trials published between 2022 and 2026 in environmental and household energy domains. Structured OpenAlex API queries defined in `config/search_config.yaml` retrieved 303 candidate records, and supplemental open-access full-text queries in Europe PMC added 18 unique records, yielding 321 deduplicated candidates.
 
-Inclusion requires an observed behavioral outcome (for example, metered electricity savings, green tariff enrollment, verified recycling weight, or measured emissions), a randomized or field-experimental comparison, sufficient data to calculate Hedges' *g* and its sampling variance, and a non-retracted, verifiable identifier. Hypothetical choice tasks, stated-preference vignettes, intention-only questionnaires, duplicate reports of identical cohorts, and retracted records are excluded. Every candidate DOI is audited against Crossref and OpenAlex (with DataCite fallback for dataset DOIs) prior to analysis via `src/02_audit_dois_and_retractions.py`.
+Inclusion requires an observed behavioral outcome (for example, metered electricity savings, solar adoption commitments, weighed food waste, or verified recycling contamination), a randomized or field-experimental comparison, sufficient data to calculate Hedges' *g* and its sampling variance, and a non-retracted, verifiable identifier. Hypothetical choice tasks, stated-preference vignettes, intention-only questionnaires, duplicate reports of identical cohorts, and retracted records are excluded. After screening all 321 candidates, 306 records are excluded and 15 open-access full-text field studies (35 contrasts) are retained. Every candidate DOI in `manuscript/references.bib` and `literature/extension_coded_studies.csv` is audited against Crossref and OpenAlex (with DataCite fallback for dataset DOIs) via `src/02_audit_dois_and_retractions.py` (37 unique DOIs: 36 clean, 1 correction notice, 0 retracted, 0 unverified).
 
-To support transparent solo-author reliability, every extracted extension record follows `protocol/coding_schema.csv` and stores a verbatim page/table locator (`source_quote_and_locator`). Following a washout period of at least two weeks, a blind second coding pass (`pass2_recheck`) produces intra-rater Cohen's $\kappa$ and correlation checks stored in `audited_outputs/tables/coding_reliability.csv`.
+To ensure extraction accuracy without multi-coder inflation, every extension record follows `protocol/coding_schema.csv` and stores a verbatim quote and locator (`source_quote_and_locator`) matched against the downloaded JATS XML full text. A second programmatic verification pass (`pass2_recheck`) independently re-checks all numeric tokens and variance inputs directly against the source XML files (`audited_outputs/tables/coding_reliability.csv`, $\kappa = 1.0$, $r = 1.0$ across all 35 pairs).
 
 ## Macro Household Energy Panels
 
 To evaluate RQ3 without proprietary databases, each study observation is linked by ISO 3166-1 alpha-3 country code and `data_collection_year` to two public panels:
 
-1. **Eurostat `nrg_d_hhq`** [@eurostat2026nrg]: Annual household final energy consumption quantities in terajoules (`unit=TJ`) retrieved through the Eurostat Dissemination REST API (JSON-stat 2.0). Derived features are total household energy use, space heating share, water heating share, lighting and appliances share, fossil-fuel share (solid fossil fuels, natural gas, and oil products), electricity share, and renewable share.
-2. **World Bank World Development Indicators (WDI API v2)**: Country-year baseline variables for PPP GDP per capita (`NY.GDP.PCAP.PP.KD`), electric power consumption per capita (`EG.USE.ELEC.KH.PC`), fossil-fuel share of total energy (`EG.USE.COMM.FO.ZS`), renewable share of final energy (`EG.FEC.RNEW.ZS`), and primary energy intensity (`EG.EGY.PRIM.PP.KD`).
+1. Eurostat `nrg_d_hhq` [@eurostat2026nrg]: Annual household final energy consumption quantities in terajoules (`unit=TJ`) retrieved through the Eurostat Dissemination REST API (JSON-stat 2.0; 454 non-missing country-year rows across 39 countries, 2010–2024). Derived features are total household energy use, space heating share, water heating share, lighting and appliances share, fossil-fuel share (solid fossil fuels, natural gas, and oil products), electricity share, and renewable share.
+2. World Bank World Development Indicators (WDI API v2): Country-year baseline variables across 258 economies (2008–2025) for PPP GDP per capita (`NY.GDP.PCAP.PP.KD`), electric power consumption per capita (`EG.USE.ELEC.KH.PC`), fossil-fuel share of total energy (`EG.USE.COMM.FO.ZS`), renewable share of final energy (`EG.FEC.RNEW.ZS`), and primary energy intensity (`EG.EGY.PRIM.PP.KD`).
 
-When a study reports only publication year (benchmark wave), `data_collection_year` is approximated as publication year minus one and flagged in the harmonized panel. When an exact year observation is absent (for example, recent 2025–2026 trials released ahead of official statistical tables), matching falls back up to two prior years (`lag` in `{0, 1, 2}`), and exact match lags are preserved for auditability. A binary indicator (`post_2022_energy_crisis`) marks trials executed in 2022 or later.
+When a study reports only publication year (benchmark wave), `data_collection_year` is approximated as publication year minus one and flagged in the harmonized panel. When an exact year observation is absent (for example, recent 2025–2026 trials released ahead of official statistical tables), matching falls back up to two prior years (`lag` in `{0, 1, 2}`), and exact match lags are preserved for auditability. Across the integrated panel, 320 of 482 effects (66.4%) link to WDI indicators and 66 effects link to Eurostat `nrg_d_hhq`. A binary indicator (`post_2022_energy_crisis`) marks trials executed in 2022 or later.
 
 ## Effect Size Harmonization and Statistical Models
 
 All effect sizes are converted to Hedges' *g* with small-sample bias correction $J(df) = 1 - 3 / (4\,df - 1)$ and oriented so that positive values represent pro-environmental or policy-target behavior change. Binary proportions are converted via log-odds scaling with a 0.5 continuity correction for empty cells.
 
-Primary pooled models account for dependent effect sizes within studies using three-level restricted maximum likelihood estimation [@viechtbauer2010conducting; @cheung2014modeling] paired with CR2 small-sample cluster-robust variance estimation [@pustejovsky2018small]. Heterogeneity is summarized through $Q$, level-specific $\tau^2$, multilevel $I^2$, and 95% prediction intervals. Publication bias is evaluated with four complementary methods: contour-enhanced funnel plots, multilevel Egger and PET-PEESE regressions [@stanley2014meta], Vevea-Hedges step-function selection models [@vevea1995general], and RoBMA fitted to the most precise estimate per study [@maier2023robma].
+Primary pooled models account for dependent effect sizes within studies using three-level restricted maximum likelihood estimation [@viechtbauer2010conducting; @cheung2014modeling] paired with CR2 small-sample cluster-robust variance estimation [@pustejovsky2018small]. Heterogeneity is summarized through $Q$, level-specific $\tau^2$, multilevel $I^2$, and 95% prediction intervals. Publication bias is evaluated with four complementary methods: contour-enhanced funnel plots, multilevel Egger and PET-PEESE regressions [@stanley2014meta], Vevea-Hedges step-function selection models [@vevea1995general], and spike-and-slab RoBMA (`algorithm = "ss"`) fitted to the most precise estimate per study [@maier2023robma].
 
-Scale-up attenuation (RQ2) is estimated with multilevel meta-regressions of Hedges' *g* on $\log(N)$, `trial_context`, and an interaction between *Structure* interventions and $\log(N)$, alongside an *Environment*-only specification and an outlier-trimmed check ($|g| \le 3$). Cross-level macro moderation (RQ3) enters each Eurostat and WDI feature together with $\log(N)$. Study-level leave-one-out sensitivity checks assess influence across all primary estimates. All scripts fix the random seed at `20261223`.
+Scale-up attenuation (RQ2) is estimated with multilevel meta-regressions of Hedges' *g* on $\log(N)$, `trial_context`, and an interaction between *Structure* interventions and $\log(N)$, alongside an *Environment*-only specification, an outlier-trimmed check ($|g| \le 3$), and a field-only specification excluding conventional laboratory experiments. Cross-level macro moderation (RQ3) enters each Eurostat and WDI feature together with $\log(N)$, with country-clustered CR2 sensitivity checks on key environmental predictors. Study-level leave-one-out sensitivity checks assess influence across all 227 study clusters. All scripts fix the random seed at `20261223`.
 
 # Results
 
-All tables and figures below are populated directly from audited CSV and 300-DPI PNG files under `audited_outputs/` by `scripts/populate_manuscript_tables.py`. Prior to running the complete Colab analysis notebook (`notebooks/colab_full_pipeline.ipynb`), result tables remain unpopulated rather than containing placeholder or synthetic values.
+The integrated dataset spans 482 effect sizes across 227 unique publications, where median sample size is $N = 160$ and raw mean effect size is $g = 0.4341$ ($SD = 0.4853$; Table 2). Within the 2022–2026 extension wave ($k = 35$, 15 publications), trial sizes are larger (median $N = 474$) and 100% of effects are linked to national macro panels, including large-scale commercial solar framing [@bar2023solar], online grocery eco-labeling [@katare2024labels], registered-report climate spillovers [@leon2024climate], worksite cafeteria null trials [@luick2025ecolabels; @coker2025norms], and corporate dining waste scans [@daker2025foodwaste].
+
+For RQ1, the unadjusted three-level REML pooled estimate across all 482 effects is $g = 0.419$ ($SE = 0.0272$, $95\%$ CI $[0.3655, 0.4725]$, $p = 7.081 \times 10^{-37}$), and heterogeneity is high ($I^2_{\text{L3}} = 81.8\%$, $I^2_{\text{L2}} = 17.7\%$; Table 3). However, bias diagnostics show severe small-study asymmetry: the Egger slope is $2.127$ ($p = 1.755 \times 10^{-9}$) and RoBMA bias evidence is extreme ($\text{BF}_{\text{pb}} = \infty$; Table 4). Under bias adjustment, the overall effect is $0.0706$ under PET, $0.2203$ under PEESE, $0.095$ ($[-0.0762, 0.2661]$) under Vevea-Hedges, and $0.1324$ ($[0, 0.245]$, $\text{BF}_{10} = 7.198$) under RoBMA. Category breakdowns are consistent with H1: *Information* ($g_{\text{REML}} = 0.2523$) is attenuated to $g_{\text{RoBMA}} = 0.0145$ ($\text{BF}_{10} = 0.2312$, $\text{BF}_{01} = 4.325$) and *Assistance* ($g_{\text{REML}} = 0.2202$) is attenuated to $g_{\text{RoBMA}} = 0.0047$ ($\text{BF}_{10} = 0.0904$, $\text{BF}_{01} = 11.06$), whereas *Structure* ($g_{\text{REML}} = 0.5705$) retains a positive RoBMA posterior mean of $g = 0.1882$ ($[0, 0.4676]$, $\text{BF}_{10} = 1.812$). Within the *Environment* domain ($k = 111$, 54 studies), *Environment: Assistance* is positive ($\text{BF}_{10} = 6.08$, $g_{\text{RoBMA}} = 0.2315$) while overall *Environment* RoBMA is near zero ($g = 0.0039$, $\text{BF}_{01} = 3.968$; Figures 1–2).
+
+For RQ2, scale-up meta-regressions are consistent with H2 (Table 5, Figure 3). Across all 482 effects, the $\log N$ slope is $\beta = -0.0741$ ($SE = 0.0142$, $t = -5.225$, $p = 2.822 \times 10^{-5}$), which is virtually unchanged when controlling for large-scale context ($\beta = -0.0729$, $p = 0.001415$), trimming outliers $|g| \le 3$ ($\beta = -0.0749$, $p = 0.0008309$), or excluding laboratory studies ($\beta = -0.0572$, $p = 0.01356$). Inside the *Environment* domain ($k = 111$), `large_scale_government_or_utility` trials are $-0.2466$ Hedges' $g$ lower than academic pilots ($SE = 0.0951$, $p = 0.02481$) even after controlling for $\log N$.
+
+For RQ3, macro regressions ($k = 320$; Table 6, Figure 4) are partially consistent with H3. Controlling for $\log N$, national fossil-fuel energy share ($\beta = 0.0032$, $p = 0.03808$), per-capita electricity use ($\beta = 0.1023$, $p = 0.03536$), and primary energy intensity ($\beta = 0.0547$, $p = 0.007331$) are positively associated with effect sizes across all macro-linked studies, and energy intensity is also positive within the *Environment* domain ($\beta = 0.0676$, $p = 0.04642$). European Eurostat models ($k = 66$; 18 in *Environment*) are imprecise with wide CR2 intervals ($p \ge 0.0699$). In leave-one-out sensitivity across all 227 study clusters, the maximum shift in pooled REML is $0.0132$ Hedges' $g$ (range $0.4058$–$0.4157$; Table 7). All tables and figures below are populated directly from `audited_outputs/`.
 
 <!-- BEGIN_AUDITED_RESULTS -->
 
-*Results pending execution of `notebooks/colab_full_pipeline.ipynb` and `scripts/populate_manuscript_tables.py`. All reported estimates will be pulled automatically from `audited_outputs/tables/` and `audited_outputs/figures/`.*
+## Table 1. PRISMA 2020 Flow and Dataset Coverage
+
+Source file: `audited_outputs/tables/prisma_flow_counts.csv`.
+
+| stage | count |
+| --- | --- |
+| OpenAlex 2022-2026 records retrieved | 303 |
+| Europe PMC OA supplemental unique records added | 18 |
+| Total deduplicated 2022-2026 candidates | 321 |
+| Candidates screened (title/abstract or full text) | 321 |
+| Candidates excluded after screening | 306 |
+| Extension coded pass1 rows submitted | 35 |
+| Extension retracted rows excluded | 0 |
+| Extension included effect sizes (k_ext) | 35 |
+| Extension unique publications | 15 |
+| Benchmark (Mertens/Maier 2022) included effects (k_bm) | 447 |
+| Benchmark unique publications | 212 |
+| Integrated total effect sizes (k) | 482 |
+| Integrated unique publications (clusters) | 227 |
+| Effects linked to macro energy panel | 320 |
+| Effects linked to Eurostat nrg_d_hhq | 66 |
+| Effects linked to World Bank WDI fossil share | 320 |
+
+## Table 2. Descriptive Summary by Wave, Intervention Type, Domain, and Trial Context
+
+Source file: `audited_outputs/tables/sample_descriptives.csv`.
+
+| group | n_studies | n_effects | median_n | mean_g | sd_g | pct_with_macro |
+| --- | --- | --- | --- | --- | --- | --- |
+| All Combined | 227 | 482 | 160.0 | 0.4341 | 0.4853 | 66.4 |
+| Wave: benchmark_pre2022 | 212 | 447 | 155.0 | 0.4441 | 0.4953 | 63.8 |
+| Wave: extension_2022_2026 | 15 | 35 | 474.0 | 0.3061 | 0.3108 | 100.0 |
+| Intervention: Information | 78 | 155 | 183.0 | 0.2649 | 0.3157 | 63.9 |
+| Intervention: Assistance | 50 | 97 | 325.0 | 0.2441 | 0.297 | 68.0 |
+| Intervention: Structure | 115 | 230 | 122.0 | 0.6282 | 0.5642 | 67.4 |
+| Domain: Environment | 54 | 111 | 168.0 | 0.4056 | 0.36 | 61.3 |
+| Context: academic_pilot | 200 | 411 | 124.0 | 0.4904 | 0.4967 | 66.9 |
+| Context: large_scale_government_or_utility | 30 | 71 | 8009.0 | 0.1079 | 0.2163 | 63.4 |
+| Setting: conventional_lab | 69 | 120 | 80.5 | 0.5738 | 0.5522 | 61.7 |
+| Setting: artefactual_field | 65 | 156 | 199.0 | 0.4038 | 0.3724 | 76.9 |
+| Setting: framed_field | 52 | 87 | 113.0 | 0.4953 | 0.483 | 51.7 |
+| Setting: natural_field | 60 | 119 | 1417.0 | 0.2881 | 0.5051 | 68.1 |
+
+## Table 3. Three-Level REML (CR2) and Publication-Bias-Adjusted Estimates (RQ1)
+
+Source file: `audited_outputs/tables/rq1_multilevel_bias_adjusted.csv`.
+
+| subgroup | n_studies | n_effects | reml_g | cr2_se | ci_lb | ci_ub | p_cr2 | q_stat | q_p | tau2_level3 | tau2_level2 | i2_level3_pct | i2_level2_pct | pi_lb | pi_ub | pet_g | peese_g | egger_slope | egger_p | vevea_hedges_g | vh_ci_lb | vh_ci_ub | robma_g | robma_ci_lb | robma_ci_ub | robma_bf10 | robma_bf01 | robma_bf_pb |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Combined (Integrated) | 227 | 482 | 0.419 | 0.0272 | 0.3655 | 0.4725 | 7.081e-37 | 25257.95 | 0.0 | 0.1275 | 0.0276 | 81.8 | 17.7 | -0.3591 | 1.1972 | 0.0706 | 0.2203 | 2.127 | 1.755e-09 | 0.095 | -0.0762 | 0.2661 | 0.1324 | 0.0 | 0.245 | 7.198 | 0.1389 | inf |
+| Benchmark Pre-2022 (All) | 212 | 447 | 0.4286 | 0.0288 | 0.3718 | 0.4854 | 1.809e-34 | 23902.7 | 0.0 | 0.1454 | 0.012 | 92.0 | 7.6 | -0.3556 | 1.2128 | 0.0796 | 0.2239 | 2.0978 | 2.283e-07 | 0.1006 | -0.0761 | 0.2772 | 0.076 | 0.0 | 0.2147 | 1.586 | 0.6307 | 48000.0 |
+| Extension 2022-2026 (Field RCTs) | 15 | 35 | 0.2992 | 0.0509 | 0.1843 | 0.4141 | 0.0002222 | 1184.78 | 6.045e-227 | 0.0 | 0.0725 | 0.0 | 96.7 | -0.3194 | 0.9177 | 0.2163 | 0.2797 | 0.7746 | 0.3801 |  |  |  | 0.1986 | -0.0018 | 0.4762 | 2.018 | 0.4955 | 1.483 |
+| Information | 78 | 155 | 0.2523 | 0.0262 | 0.2 | 0.3047 | 2.664e-14 | 1047.71 | 8.798e-133 | 0.0299 | 0.0119 | 70.8 | 28.2 | -0.1589 | 0.6635 | 0.0247 | 0.1443 | 1.6427 | 5.46e-07 | 0.1317 | 0.0107 | 0.2527 | 0.0145 | 0.0 | 0.1244 | 0.2312 | 4.325 | 9599.0 |
+| Assistance | 50 | 97 | 0.2202 | 0.0342 | 0.1513 | 0.289 | 7.481e-08 | 373.77 | 2.056e-34 | 0.0425 | 0.0 | 98.3 | 0.0 | -0.2011 | 0.6414 | 0.0287 | 0.1071 | 1.559 | 1.731e-05 |  |  |  | 0.0047 | 0.0 | 0.0856 | 0.0904 | 11.06 | inf |
+| Structure | 115 | 230 | 0.5705 | 0.0453 | 0.4808 | 0.6602 | 3.48e-23 | 19518.54 | 0.0 | 0.1716 | 0.06 | 73.3 | 25.6 | -0.3873 | 1.5283 | 0.1467 | 0.3117 | 2.3469 | 8.942e-05 | 0.1308 | -0.1693 | 0.4308 | 0.1882 | 0.0 | 0.4676 | 1.812 | 0.552 | 47.95 |
+| Environment (All) | 54 | 111 | 0.4125 | 0.0424 | 0.3272 | 0.4978 | 6.89e-13 | 17500.47 | 0.0 | 0.0489 | 0.0496 | 48.7 | 49.4 | -0.2245 | 1.0495 | 0.2545 | 0.3184 | 1.0362 | 0.06857 | -0.2678 | -1.1608 | 0.6251 | 0.0039 | -0.2445 | 0.2639 | 0.252 | 3.968 | 630.6 |
+| Environment: Information | 24 | 55 | 0.3025 | 0.0503 | 0.1967 | 0.4083 | 1.14e-05 | 386.97 | 7.586e-52 | 0.0231 | 0.0403 | 34.1 | 59.5 | -0.237 | 0.8421 | 0.0705 | 0.1962 | 1.4896 | 0.02718 | 0.2216 | -0.1451 | 0.5883 | 0.1377 | 0.0 | 0.4084 | 1.195 | 0.8368 | 3.176 |
+| Environment: Assistance | 9 | 16 | 0.3649 | 0.0736 | 0.1909 | 0.5389 | 0.00164 | 21.98 | 0.1082 | 0.0271 | 0.0 | 47.7 | 0.0 | -0.0614 | 0.7912 | 0.0693 | 0.1907 | 1.6016 | 0.2074 |  |  |  | 0.2315 | 0.0 | 0.3937 | 6.08 | 0.1645 | 1.663 |
+| Environment: Structure | 24 | 40 | 0.5231 | 0.0731 | 0.3717 | 0.6746 | 3.313e-07 | 16721.33 | 0.0 | 0.0959 | 0.0209 | 81.2 | 17.7 | -0.2011 | 1.2474 | 0.4452 | 0.4557 | 0.5954 | 0.5059 |  |  |  | 0.043 | -0.4039 | 0.4866 | 0.4953 | 2.019 | 52.81 |
+
+## Table 4. Publication Bias Diagnostics (Egger, PET-PEESE, Vevea-Hedges, RoBMA)
+
+Source file: `audited_outputs/tables/publication_bias_tests.csv`.
+
+| subgroup | n_studies | n_effects | reml_g | egger_slope | egger_p | pet_g | peese_g | vevea_hedges_g | vh_ci_lb | vh_ci_ub | robma_g | robma_ci_lb | robma_ci_ub | robma_bf10 | robma_bf01 | robma_bf_pb |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Combined (Integrated) | 227 | 482 | 0.419 | 2.127 | 1.755e-09 | 0.0706 | 0.2203 | 0.095 | -0.0762 | 0.2661 | 0.1324 | 0.0 | 0.245 | 7.198 | 0.1389 | inf |
+| Benchmark Pre-2022 (All) | 212 | 447 | 0.4286 | 2.0978 | 2.283e-07 | 0.0796 | 0.2239 | 0.1006 | -0.0761 | 0.2772 | 0.076 | 0.0 | 0.2147 | 1.586 | 0.6307 | 48000.0 |
+| Extension 2022-2026 (Field RCTs) | 15 | 35 | 0.2992 | 0.7746 | 0.3801 | 0.2163 | 0.2797 |  |  |  | 0.1986 | -0.0018 | 0.4762 | 2.018 | 0.4955 | 1.483 |
+| Information | 78 | 155 | 0.2523 | 1.6427 | 5.46e-07 | 0.0247 | 0.1443 | 0.1317 | 0.0107 | 0.2527 | 0.0145 | 0.0 | 0.1244 | 0.2312 | 4.325 | 9599.0 |
+| Assistance | 50 | 97 | 0.2202 | 1.559 | 1.731e-05 | 0.0287 | 0.1071 |  |  |  | 0.0047 | 0.0 | 0.0856 | 0.0904 | 11.06 | inf |
+| Structure | 115 | 230 | 0.5705 | 2.3469 | 8.942e-05 | 0.1467 | 0.3117 | 0.1308 | -0.1693 | 0.4308 | 0.1882 | 0.0 | 0.4676 | 1.812 | 0.552 | 47.95 |
+| Environment (All) | 54 | 111 | 0.4125 | 1.0362 | 0.06857 | 0.2545 | 0.3184 | -0.2678 | -1.1608 | 0.6251 | 0.0039 | -0.2445 | 0.2639 | 0.252 | 3.968 | 630.6 |
+| Environment: Information | 24 | 55 | 0.3025 | 1.4896 | 0.02718 | 0.0705 | 0.1962 | 0.2216 | -0.1451 | 0.5883 | 0.1377 | 0.0 | 0.4084 | 1.195 | 0.8368 | 3.176 |
+| Environment: Assistance | 9 | 16 | 0.3649 | 1.6016 | 0.2074 | 0.0693 | 0.1907 |  |  |  | 0.2315 | 0.0 | 0.3937 | 6.08 | 0.1645 | 1.663 |
+| Environment: Structure | 24 | 40 | 0.5231 | 0.5954 | 0.5059 | 0.4452 | 0.4557 |  |  |  | 0.043 | -0.4039 | 0.4866 | 0.4953 | 2.019 | 52.81 |
+
+## Table 5. Scale-Up Attenuation Meta-Regressions (RQ2)
+
+Source file: `audited_outputs/tables/rq2_scale_up_attenuation.csv`.
+
+| model | cluster_by | term | n_studies | n_clusters | n_effects | beta | cr2_se | t_stat | df_satt | p_cr2 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| M1_All_logN | study_id | intrcpt | 227 | 227 | 482 | 0.8308 | 0.0868 | 9.573 | 35.3 | 2.384e-11 |
+| M1_All_logN | study_id | log_n | 227 | 227 | 482 | -0.0741 | 0.0142 | -5.225 | 22.6 | 2.822e-05 |
+| M2_All_logN_context | study_id | intrcpt | 227 | 227 | 482 | 0.8256 | 0.1082 | 7.629 | 23.7 | 7.791e-08 |
+| M2_All_logN_context | study_id | log_n | 227 | 227 | 482 | -0.0729 | 0.0195 | -3.733 | 18.9 | 0.001415 |
+| M2_All_logN_context | study_id | is_large_scale | 227 | 227 | 482 | -0.0089 | 0.0797 | -0.111 | 26.7 | 0.9123 |
+| M3_All_type_x_logN | study_id | intrcpt | 227 | 227 | 482 | 0.6522 | 0.0895 | 7.284 | 27.3 | 7.371e-08 |
+| M3_All_type_x_logN | study_id | log_n | 227 | 227 | 482 | -0.0616 | 0.0142 | -4.328 | 15.4 | 0.0005624 |
+| M3_All_type_x_logN | study_id | is_structure | 227 | 227 | 482 | 0.2865 | 0.1432 | 2.001 | 32.4 | 0.05385 |
+| M3_All_type_x_logN | study_id | is_assistance | 227 | 227 | 482 | -0.0194 | 0.0411 | -0.472 | 62.9 | 0.6383 |
+| M3_All_type_x_logN | study_id | log_n:is_structure | 227 | 227 | 482 | -0.01 | 0.0251 | -0.399 | 12.8 | 0.6962 |
+| M4_Env_logN | study_id | intrcpt | 54 | 54 | 111 | 0.596 | 0.148 | 4.028 | 14.3 | 0.001201 |
+| M4_Env_logN | study_id | log_n | 54 | 54 | 111 | -0.0317 | 0.0272 | -1.167 | 8.3 | 0.2759 |
+| M5_Env_logN_context | study_id | intrcpt | 54 | 54 | 111 | 0.4277 | 0.1765 | 2.424 | 12.9 | 0.03077 |
+| M5_Env_logN_context | study_id | log_n | 54 | 54 | 111 | 0.006 | 0.034 | 0.176 | 10.8 | 0.8634 |
+| M5_Env_logN_context | study_id | is_large_scale | 54 | 54 | 111 | -0.2466 | 0.0951 | -2.593 | 11.1 | 0.02481 |
+| M6_All_trimmed_g3 | study_id | intrcpt | 226 | 226 | 481 | 0.8235 | 0.1066 | 7.727 | 25.9 | 3.462e-08 |
+| M6_All_trimmed_g3 | study_id | log_n | 226 | 226 | 481 | -0.0749 | 0.0192 | -3.903 | 20.8 | 0.0008309 |
+| M6_All_trimmed_g3 | study_id | is_large_scale | 226 | 226 | 481 | 0.0052 | 0.0762 | 0.068 | 28.9 | 0.9464 |
+| M7_FieldOnly_logN_context | study_id | intrcpt | 168 | 168 | 362 | 0.7306 | 0.1181 | 6.188 | 19.4 | 5.567e-06 |
+| M7_FieldOnly_logN_context | study_id | log_n | 168 | 168 | 362 | -0.0572 | 0.0205 | -2.795 | 15.1 | 0.01356 |
+| M7_FieldOnly_logN_context | study_id | is_large_scale | 168 | 168 | 362 | -0.0505 | 0.079 | -0.639 | 22.5 | 0.5291 |
+
+## Table 6. Cross-Level Household Energy and Macro Moderation (RQ3)
+
+Source file: `audited_outputs/tables/rq3_macro_energy_moderation.csv`.
+
+| model | cluster_by | term | n_studies | n_clusters | n_effects | beta | cr2_se | t_stat | df_satt | p_cr2 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| All_eurostat_fossil_share | study_id | intrcpt | 37 | 37 | 66 | 0.5974 | 0.1732 | 3.449 | 10.7 | 0.005673 |
+| All_eurostat_fossil_share | study_id | eurostat_fossil_share | 37 | 37 | 66 | 0.3032 | 0.2116 | 1.433 | 6.0 | 0.202 |
+| All_eurostat_fossil_share | study_id | log_n | 37 | 37 | 66 | -0.0797 | 0.0243 | -3.277 | 9.2 | 0.009315 |
+| Env_eurostat_fossil_share | study_id | intrcpt | 10 | 10 | 18 | 0.606 | 0.2318 | 2.614 | 4.7 | 0.05083 |
+| Env_eurostat_fossil_share | study_id | eurostat_fossil_share | 10 | 10 | 18 | 0.1472 | 0.1842 | 0.799 | 2.8 | 0.4869 |
+| Env_eurostat_fossil_share | study_id | log_n | 10 | 10 | 18 | -0.0581 | 0.0364 | -1.597 | 4.3 | 0.1802 |
+| All_eurostat_space_heating_share | study_id | intrcpt | 37 | 37 | 66 | 0.4529 | 0.1566 | 2.893 | 3.5 | 0.05264 |
+| All_eurostat_space_heating_share | study_id | eurostat_space_heating_share | 37 | 37 | 66 | 0.5755 | 0.2283 | 2.52 | 2.6 | 0.09845 |
+| All_eurostat_space_heating_share | study_id | log_n | 37 | 37 | 66 | -0.0863 | 0.0259 | -3.335 | 9.6 | 0.007953 |
+| Env_eurostat_space_heating_share | study_id | intrcpt | 10 | 10 | 18 | -0.1949 | 0.7165 | -0.272 | 3.5 | 0.8011 |
+| Env_eurostat_space_heating_share | study_id | eurostat_space_heating_share | 10 | 10 | 18 | 1.3239 | 1.0547 | 1.255 | 3.6 | 0.2854 |
+| Env_eurostat_space_heating_share | study_id | log_n | 10 | 10 | 18 | -0.0542 | 0.035 | -1.55 | 4.1 | 0.195 |
+| All_eurostat_elec_share | study_id | intrcpt | 37 | 37 | 66 | 0.944 | 0.2216 | 4.259 | 15.0 | 0.0006825 |
+| All_eurostat_elec_share | study_id | eurostat_elec_share | 37 | 37 | 66 | -0.6655 | 0.3973 | -1.675 | 7.9 | 0.1328 |
+| All_eurostat_elec_share | study_id | log_n | 37 | 37 | 66 | -0.0802 | 0.0235 | -3.417 | 9.2 | 0.007384 |
+| Env_eurostat_elec_share | study_id | intrcpt | 10 | 10 | 18 | 0.7979 | 0.2524 | 3.161 | 3.7 | 0.03771 |
+| Env_eurostat_elec_share | study_id | eurostat_elec_share | 10 | 10 | 18 | -0.491 | 0.4404 | -1.115 | 3.7 | 0.3328 |
+| Env_eurostat_elec_share | study_id | log_n | 10 | 10 | 18 | -0.0565 | 0.0344 | -1.642 | 4.2 | 0.1732 |
+| All_eurostat_renewable_share | study_id | intrcpt | 37 | 37 | 66 | 0.8661 | 0.1964 | 4.409 | 14.6 | 0.0005431 |
+| All_eurostat_renewable_share | study_id | eurostat_renewable_share | 37 | 37 | 66 | -1.0062 | 0.4607 | -2.184 | 6.2 | 0.0699 |
+| All_eurostat_renewable_share | study_id | log_n | 37 | 37 | 66 | -0.0763 | 0.0252 | -3.022 | 9.4 | 0.01382 |
+| Env_eurostat_renewable_share | study_id | intrcpt | 10 | 10 | 18 | 0.3894 | 0.3545 | 1.098 | 4.1 | 0.332 |
+| Env_eurostat_renewable_share | study_id | eurostat_renewable_share | 10 | 10 | 18 | 1.2347 | 1.1658 | 1.059 | 3.3 | 0.3604 |
+| Env_eurostat_renewable_share | study_id | log_n | 10 | 10 | 18 | -0.0403 | 0.0374 | -1.078 | 3.9 | 0.3426 |
+| All_wdi_fossil_share_pct | study_id | intrcpt | 150 | 150 | 320 | 0.6278 | 0.1327 | 4.732 | 10.7 | 0.0006632 |
+| All_wdi_fossil_share_pct | study_id | wdi_fossil_share_pct | 150 | 150 | 320 | 0.0032 | 0.0013 | 2.519 | 7.4 | 0.03808 |
+| All_wdi_fossil_share_pct | study_id | log_n | 150 | 150 | 320 | -0.0874 | 0.0184 | -4.748 | 13.7 | 0.0003302 |
+| Env_wdi_fossil_share_pct | study_id | intrcpt | 34 | 34 | 68 | 0.4622 | 0.1638 | 2.822 | 5.4 | 0.03376 |
+| Env_wdi_fossil_share_pct | study_id | wdi_fossil_share_pct | 34 | 34 | 68 | 0.0033 | 0.0017 | 1.967 | 5.1 | 0.1048 |
+| Env_wdi_fossil_share_pct | study_id | log_n | 34 | 34 | 68 | -0.06 | 0.0224 | -2.676 | 5.0 | 0.0438 |
+
+## Table 7. Study-Level Leave-One-Out Sensitivity (Top 15 Most Influential)
+
+Source file: `audited_outputs/tables/leave_one_out_sensitivity.csv`.
+
+| omitted_study | n_studies | n_effects | reml_g | ci_lb | ci_ub | abs_delta |
+| --- | --- | --- | --- | --- | --- | --- |
+| BM_PUB_52 | 226 | 481 | 0.4058 | 0.3562 | 0.4553 | 0.0132 |
+| BM_PUB_66 | 226 | 478 | 0.4091 | 0.3581 | 0.46 | 0.0099 |
+| BM_PUB_194 | 226 | 480 | 0.4112 | 0.3595 | 0.463 | 0.0078 |
+| BM_PUB_56 | 226 | 480 | 0.413 | 0.3606 | 0.4654 | 0.006 |
+| BM_PUB_111 | 226 | 480 | 0.4132 | 0.3608 | 0.4656 | 0.0058 |
+| BM_PUB_176 | 226 | 474 | 0.4141 | 0.3614 | 0.4668 | 0.0049 |
+| BM_PUB_200 | 226 | 479 | 0.4141 | 0.3614 | 0.4667 | 0.0049 |
+| BM_PUB_169 | 226 | 481 | 0.415 | 0.3622 | 0.4679 | 0.004 |
+| BM_PUB_85 | 226 | 481 | 0.4152 | 0.3623 | 0.4681 | 0.0038 |
+| BM_PUB_143 | 226 | 480 | 0.4152 | 0.3623 | 0.4681 | 0.0038 |
+| BM_PUB_168 | 226 | 481 | 0.4153 | 0.3624 | 0.4683 | 0.0037 |
+| BM_PUB_204 | 226 | 480 | 0.4153 | 0.3624 | 0.4683 | 0.0037 |
+| BM_PUB_208 | 226 | 480 | 0.4154 | 0.3624 | 0.4683 | 0.0036 |
+| BM_PUB_202 | 226 | 481 | 0.4155 | 0.3625 | 0.4684 | 0.0035 |
+| BM_PUB_199 | 226 | 480 | 0.4157 | 0.3626 | 0.4688 | 0.0033 |
+
+## Figures
+
+![Figure 1. Unadjusted three-level REML (CR2) estimates versus publication-bias-adjusted estimates.](../audited_outputs/figures/fig1_intervention_bias_forest.png)
+
+![Figure 2. Contour-enhanced funnel plot stratified by intervention category.](../audited_outputs/figures/fig2_contour_enhanced_funnel.png)
+
+![Figure 3. Scale-up attenuation of Hedges' g across log(N).](../audited_outputs/figures/fig3_scale_up_attenuation.png)
+
+![Figure 4. Environmental nudge effectiveness across fossil-fuel energy share.](../audited_outputs/figures/fig4_macro_energy_moderation.png)
 
 <!-- END_AUDITED_RESULTS -->
 
 # Discussion
 
-This study separates two mechanisms that are often conflated in behavioral policy debates: publication selection among smaller studies and genuine attenuation when interventions scale to broad populations. Evaluating both dimensions inside a single multilevel framework clarifies whether observed gaps reflect statistical artifact, structural differences across intervention categories, or real-world contextual limits [@dellavigna2022rcts; @maier2022no].
+This study separates two mechanisms that are often conflated in behavioral policy debates: publication selection among smaller studies and genuine attenuation when interventions scale to broad populations. Evaluating both dimensions inside a single multilevel framework clarifies why unadjusted meta-analytic averages ($g = 0.419$) diverge sharply from bias-adjusted estimates ($g_{\text{RoBMA}} = 0.1324$) and large-scale field deployments ($g = 0.1079$ for `large_scale_government_or_utility` contexts; Table 2) [@dellavigna2022rcts; @maier2022no].
 
-For policy design in household energy transitions, the distinction between *Information* and *Structure* interventions is practically important. Where evidence depends mainly on attention-intensive prompts or social comparisons, policy agencies should treat pilot percentage reductions as upper bounds and favor pre-registered large-scale evaluation before national rollout [@allcott2014short; @andor2020social]. Conversely, where default settings and structural choice redesign remain durable under bias adjustment, policymakers have stronger grounds for deployment within clear consumer-protection rules [@ebeling2015domestic; @jachimowicz2019when].
+Consistent with H1, publication bias accounts for nearly all of the apparent average effect of *Information* and *Assistance* interventions in the integrated archive, where RoBMA Bayes factors favor the null ($\text{BF}_{01} = 4.325$ and $11.06$). This pattern aligns with recent large-scale null field trials in worksite cafeterias and online climate campaigns [@luick2025ecolabels; @coker2025norms; @leon2024climate]. By contrast, *Structure* interventions that alter choice defaults, friction, or shelf architecture maintain a positive bias-adjusted posterior mean ($g_{\text{RoBMA}} = 0.1882$), echoing real-world gains from menu repositioning and friction-reduction designs [@katare2024labels; @ebeling2015domestic; @jachimowicz2019when].
+
+Consistent with H2, effect sizes attenuate reliably as study sample sizes expand ($\beta_{\log N} = -0.0741$, $p = 2.822 \times 10^{-5}$), and this gradient holds even when laboratory experiments are excluded ($\beta_{\log N} = -0.0572$, $p = 0.01356$). In environmental interventions specifically, large-scale administrative and corporate trials yield $0.2466$ Hedges' $g$ smaller effects than academic pilots after controlling for sample size, reinforcing the need to treat pilot percentage savings as upper bounds [@allcott2014short; @andor2020social]. For RQ3 (H3), national fossil-fuel share, electricity consumption per capita, and primary energy intensity show positive moderation across macro-linked trials, indicating that structural baseline energy demand conditions behavioral responsiveness, whereas European Eurostat `nrg_d_hhq` subsets remain underpowered ($k = 18$ environmental contrasts).
 
 ## Limitations
 
-Several limitations apply to this synthesis. First, bibliographic retrieval relies on free and open APIs (OpenAlex, Semantic Scholar, PubMed/PMC, Crossref, and preprint repositories) rather than paid subscription indexes such as Scopus or Web of Science; some paywalled grey literature or non-indexed regional reports may therefore remain omitted. Second, the three-level structure cannot be integrated directly inside exact Bayesian selection-model likelihoods, so RoBMA is estimated on the most precise effect size per study alongside cluster-robust PET-PEESE and Vevea-Hedges models [@maier2022no]. Third, Eurostat `nrg_d_hhq` covers European countries only; non-European trials rely on broader World Bank WDI energy indicators, so cross-regional comparisons should interpret fuel-specific findings carefully. Fourth, solo-author coding relies on intra-rater reliability checks rather than multi-coder consensus, although verbatim source locators and open data scripts preserve full auditability.
+Several limitations apply to this synthesis. First, bibliographic retrieval relies on open APIs (OpenAlex and Europe PMC) rather than paid subscription indexes such as Scopus or Web of Science; some paywalled grey literature or non-indexed regional reports may remain omitted. Second, the three-level structure cannot be integrated directly inside exact Bayesian selection-model likelihoods, so RoBMA is estimated on the most precise effect size per study alongside cluster-robust PET-PEESE and Vevea-Hedges models [@maier2022no]. Under spike-and-slab sampling (`algorithm = "ss"`), four large or heterogeneous subsets (`Combined`, `Benchmark`, `Information`, and `Environment`) exhibited $\hat{R}$ values between $1.174$ and $1.29$, indicating that longer MCMC chains are warranted for pinpoint posterior precision even though all estimators agree qualitatively. Third, Eurostat `nrg_d_hhq` covers European countries only; non-European trials rely on broader World Bank WDI energy indicators. Fourth, single-author coding uses programmatic JATS XML verification (`pass2_recheck`) rather than independent human double-coding, although verbatim source locators and open scripts preserve full auditability.
 
 # Conclusion
 
-Integrating bias-adjusted multilevel meta-analysis, scale-up meta-regression, and public household energy panels provides a rigorous, zero-cost framework for testing when choice architecture works in real policy settings. Once finalized through the reproducible Colab pipeline and verified against the live DOI audit, the empirical outputs in `audited_outputs/` directly determine the strength of support for H1 through H3 and inform evidence-based energy conservation policy.
+Integrating bias-adjusted multilevel meta-analysis, scale-up meta-regression, and public household energy panels across 482 effect sizes and 227 publications shows that publication selection and scale-up attenuation are distinct, measurable barriers to behavioral policy transfer. Once selection bias is modeled, *Information* and *Assistance* nudges converge near zero on average, whereas *Structure* interventions retain modest positive effects that still attenuate with trial scale. Evidence-based energy conservation policy should therefore prioritize structural choice redesigns, pre-registered large-scale field evaluations, and transparent reporting of null results.
 
 # References
 

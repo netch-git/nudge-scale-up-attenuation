@@ -62,7 +62,6 @@ def _wls_cluster_robust(
         m = clusters == cl
         score = (X[m] * (w[m] * resid[m])[:, None]).sum(axis=0)
         meat += np.outer(score, score)
-    # CR1 finite-sample adjustment
     scale = (G / max(G - 1, 1)) * ((N - 1) / max(N - p, 1)) if G > 1 else 1.0
     cov = scale * (bread @ meat @ bread)
     se = np.sqrt(np.maximum(np.diag(cov), 1e-12))
@@ -94,11 +93,9 @@ def fit_subgroup(label: str, sub: pd.DataFrame) -> dict[str, Any] | None:
     i2 = 100.0 * tau2 / (tau2 + float(np.median(vi))) if (tau2 + float(np.median(vi))) > 0 else 0.0
     pi_sd = math.sqrt(tau2 + se ** 2)
 
-    # PET (g ~ se)
     Xp = np.column_stack([np.ones(k), se_i])
     bp, _, _, pp = _wls_cluster_robust(y, Xp, w, cl)
 
-    # PEESE (g ~ vi)
     Xq = np.column_stack([np.ones(k), vi])
     bq, _, _, _ = _wls_cluster_robust(y, Xq, w, cl)
 
@@ -130,32 +127,37 @@ def fit_subgroup(label: str, sub: pd.DataFrame) -> dict[str, Any] | None:
         "robma_ci_lb": np.nan,
         "robma_ci_ub": np.nan,
         "robma_bf10": np.nan,
+        "robma_bf01": np.nan,
         "robma_bf_pb": np.nan,
     }
 
 
-def fit_meta_regression(model_name: str, sub: pd.DataFrame, cols: list[str]) -> list[dict[str, Any]]:
+def fit_meta_regression(
+    model_name: str, sub: pd.DataFrame, cols: list[str], cluster_col: str = "study_id"
+) -> list[dict[str, Any]]:
     """Run WLS meta-regression with cluster-robust SEs."""
-    needed = ["hedges_g", "vi_g", "study_id"] + cols
+    needed = ["hedges_g", "vi_g", cluster_col] + cols
     df = sub.dropna(subset=needed).copy()
     df = df[np.isfinite(df["hedges_g"]) & np.isfinite(df["vi_g"]) & (df["vi_g"] > 0)]
-    if len(df) < 10 or df["study_id"].nunique() < 5:
+    if len(df) < 10 or df[cluster_col].nunique() < 5:
         return []
     y = df["hedges_g"].to_numpy(dtype=float)
     vi = df["vi_g"].to_numpy(dtype=float)
-    cl = df["study_id"].astype(str).to_numpy()
+    cl = df[cluster_col].astype(str).to_numpy()
     tau2, _, _ = _dl_tau2(y, vi)
     w = 1.0 / (vi + tau2)
     X_cols = [np.ones(len(df))] + [df[c].to_numpy(dtype=float) for c in cols]
     X = np.column_stack(X_cols)
     names = ["(Intercept)"] + cols
     beta, se, tstat, pval = _wls_cluster_robust(y, X, w, cl)
-    df_s = float(max(df["study_id"].nunique() - 1, 1))
+    df_s = float(max(df[cluster_col].nunique() - 1, 1))
     return [
         {
             "model": model_name,
+            "cluster_by": cluster_col,
             "term": nm,
             "n_studies": int(df["study_id"].nunique()),
+            "n_clusters": int(df[cluster_col].nunique()),
             "n_effects": int(len(df)),
             "beta": round(float(b), 4),
             "cr2_se": round(float(s), 4),
@@ -171,8 +173,7 @@ def generate_figures(dat: pd.DataFrame, rq1_df: pd.DataFrame, figures_dir: Path)
     """Write 4 300-DPI PNG figures matching the R engine outputs."""
     col_map = {"Information": "#2b5c8f", "Assistance": "#d9822b", "Structure": "#2a7f62"}
 
-    # Fig 1: Forest comparison
-    fig, ax = plt.subplots(figsize=(8.5, 5.2))
+    fig, ax = plt.subplots(figsize=(8.8, 5.6))
     y_pos = np.arange(len(rq1_df))[::-1]
     ax.axvline(0, color="grey", linestyle="--", linewidth=1)
     ax.errorbar(
@@ -190,7 +191,6 @@ def generate_figures(dat: pd.DataFrame, rq1_df: pd.DataFrame, figures_dir: Path)
     fig.savefig(figures_dir / "fig1_intervention_bias_forest.png", dpi=300)
     plt.close(fig)
 
-    # Fig 2: Contour-enhanced funnel
     fig, ax = plt.subplots(figsize=(7.5, 5.2))
     max_se = float(max(dat["se_g"].max(), 0.25)) * 1.05
     se_grid = np.linspace(0, max_se, 100)
@@ -213,7 +213,6 @@ def generate_figures(dat: pd.DataFrame, rq1_df: pd.DataFrame, figures_dir: Path)
     fig.savefig(figures_dir / "fig2_contour_enhanced_funnel.png", dpi=300)
     plt.close(fig)
 
-    # Fig 3: Scale-up attenuation
     fig, ax = plt.subplots(figsize=(7.5, 5.2))
     ax.axhline(0, color="grey", linestyle="--", linewidth=1)
     for itype, col in col_map.items():
@@ -234,7 +233,6 @@ def generate_figures(dat: pd.DataFrame, rq1_df: pd.DataFrame, figures_dir: Path)
     fig.savefig(figures_dir / "fig3_scale_up_attenuation.png", dpi=300)
     plt.close(fig)
 
-    # Fig 4: Macro household energy moderation
     fig, ax = plt.subplots(figsize=(7.5, 5.2))
     env = dat[dat["domain"] == "Environment"]
     xcol = None
@@ -276,7 +274,9 @@ def main() -> int:
     dat["se_g"] = np.sqrt(dat["vi_g"])
 
     groups = [
-        ("Combined", dat),
+        ("Combined (Integrated)", dat),
+        ("Benchmark Pre-2022 (All)", dat[dat["dataset_wave"] == "benchmark_pre2022"]),
+        ("Extension 2022-2026 (Field RCTs)", dat[dat["dataset_wave"] == "extension_2022_2026"]),
         ("Information", dat[dat["intervention_type"] == "Information"]),
         ("Assistance", dat[dat["intervention_type"] == "Assistance"]),
         ("Structure", dat[dat["intervention_type"] == "Structure"]),
@@ -292,7 +292,7 @@ def main() -> int:
     bias_cols = [
         "subgroup", "n_studies", "n_effects", "reml_g", "egger_slope", "egger_p",
         "pet_g", "peese_g", "vevea_hedges_g", "vh_ci_lb", "vh_ci_ub",
-        "robma_g", "robma_ci_lb", "robma_ci_ub", "robma_bf10", "robma_bf_pb",
+        "robma_g", "robma_ci_lb", "robma_ci_ub", "robma_bf10", "robma_bf01", "robma_bf_pb",
     ]
     rq1_df[bias_cols].to_csv(args.tables_dir / "publication_bias_tests.csv", index=False)
 
@@ -300,13 +300,16 @@ def main() -> int:
     dat["is_structure"] = (dat["intervention_type"] == "Structure").astype(float)
     dat["is_assistance"] = (dat["intervention_type"] == "Assistance").astype(float)
     dat["is_struct_x_log_n"] = dat["is_structure"] * dat["log_n"]
+    field_sub = dat[dat["setting_type"] != "conventional_lab"] if "setting_type" in dat.columns else dat
 
     rq2_rows = (
         fit_meta_regression("M1_All_logN", dat, ["log_n"])
         + fit_meta_regression("M2_All_logN_context", dat, ["log_n", "is_large_scale"])
         + fit_meta_regression("M3_All_type_x_logN", dat, ["log_n", "is_structure", "is_assistance", "is_struct_x_log_n"])
         + fit_meta_regression("M4_Env_logN", dat[dat["domain"] == "Environment"], ["log_n"])
+        + fit_meta_regression("M5_Env_logN_context", dat[dat["domain"] == "Environment"], ["log_n", "is_large_scale"])
         + fit_meta_regression("M6_All_trimmed_g3", dat[dat["hedges_g"].abs() <= 3], ["log_n", "is_large_scale"])
+        + fit_meta_regression("M7_FieldOnly_logN_context", field_sub, ["log_n", "is_large_scale"])
     )
     pd.DataFrame(rq2_rows).to_csv(args.tables_dir / "rq2_scale_up_attenuation.csv", index=False)
 
@@ -327,8 +330,7 @@ def main() -> int:
             rq3_rows.extend(fit_meta_regression(f"Env_{mv}", dat[dat["domain"] == "Environment"], [mv, "log_n"]))
     pd.DataFrame(rq3_rows).to_csv(args.tables_dir / "rq3_macro_energy_moderation.csv", index=False)
 
-    # Leave-one-out
-    full_g = float(rq1_df.loc[rq1_df["subgroup"] == "Combined", "reml_g"].iloc[0])
+    full_g = float(rq1_df.loc[rq1_df["subgroup"] == "Combined (Integrated)", "reml_g"].iloc[0])
     loo_rows = []
     for st in sorted(dat["study_id"].astype(str).unique()):
         sub = dat[dat["study_id"].astype(str) != st]

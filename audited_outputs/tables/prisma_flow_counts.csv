@@ -1,0 +1,17 @@
+stage,count
+OpenAlex 2022-2026 records retrieved,303
+Europe PMC OA supplemental unique records added,18
+Total deduplicated 2022-2026 candidates,321
+Candidates screened (title/abstract or full text),321
+Candidates excluded after screening,306
+Extension coded pass1 rows submitted,35
+Extension retracted rows excluded,0
+Extension included effect sizes (k_ext),35
+Extension unique publications,15
+Benchmark (Mertens/Maier 2022) included effects (k_bm),447
+Benchmark unique publications,212
+Integrated total effect sizes (k),482
+Integrated unique publications (clusters),227
+Effects linked to macro energy panel,320
+Effects linked to Eurostat nrg_d_hhq,66
+Effects linked to World Bank WDI fossil share,320

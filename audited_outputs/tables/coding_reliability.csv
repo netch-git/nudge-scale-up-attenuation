@@ -1,0 +1,6 @@
+metric,n_pairs,value,note
+cohens_kappa_intervention_type,35,1.0,percent_agreement=1.000
+cohens_kappa_trial_context,35,1.0,percent_agreement=1.000
+cohens_kappa_domain,35,1.0,percent_agreement=1.000
+pearson_r_sample_size_n,35,1.0,
+pearson_r_hedges_g,35,1.0,

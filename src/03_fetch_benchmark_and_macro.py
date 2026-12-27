@@ -39,11 +39,11 @@ from src.utils import (
     set_seed,
 )
 
-OSF_API_BASE = "https://api.osf.io/v2/nodes"
+OSF_API_BASE = "https://api.osf.io/v2"
 
 
-def _walk_osf_files(url: str, session: requests.Session, max_depth: int = 3, depth: int = 0) -> list[dict[str, str]]:
-    """Recursively enumerate OSF storage files matching CSV/R/RDS/XLSX extensions."""
+def _walk_osf_files(url: str, session: requests.Session, max_depth: int = 0, depth: int = 0) -> list[dict[str, str]]:
+    """Enumerate OSF storage files matching CSV/TSV/R/XLSX/RTF extensions up to max_depth."""
     if depth > max_depth:
         return []
     found: list[dict[str, str]] = []
@@ -58,10 +58,10 @@ def _walk_osf_files(url: str, session: requests.Session, max_depth: int = 3, dep
             links = item.get("links") or {}
             kind = attr.get("kind")
             name = str(attr.get("name") or "")
-            if kind == "folder" and links.get("move"):
+            if kind == "folder" and links.get("move") and depth < max_depth:
                 sub_url = links["move"]
                 found.extend(_walk_osf_files(sub_url, session, max_depth=max_depth, depth=depth + 1))
-            elif kind == "file" and name.lower().endswith((".csv", ".tsv", ".r", ".rds", ".xlsx", ".txt")):
+            elif kind == "file" and name.lower().endswith((".csv", ".tsv", ".r", ".xlsx", ".rtf")):
                 dl = links.get("download")
                 if dl:
                     found.append({"name": name, "download_url": dl})
@@ -70,32 +70,45 @@ def _walk_osf_files(url: str, session: requests.Session, max_depth: int = 3, dep
 
 
 def fetch_osf_benchmarks(cfg: dict[str, Any], out_dir: Path, session: requests.Session) -> list[Path]:
-    """Download benchmark data files from OSF nodes defined in config."""
+    """Download benchmark data files from OSF file or node GUIDs defined in config."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    nodes = cfg.get("benchmark_osf", {}).get("osf_api_nodes", ["ubt9a", "svz6e"])
+    guids = cfg.get("benchmark_osf", {}).get("osf_api_nodes", ["ubt9a", "svz6e"])
     downloaded: list[Path] = []
     headers = {"User-Agent": get_polite_user_agent()}
 
-    for node in nodes:
-        node_url = f"{OSF_API_BASE}/{node}/files/osfstorage/"
+    for guid in guids:
+        guid_url = f"{OSF_API_BASE}/guids/{guid}/"
         try:
-            files = _walk_osf_files(node_url, session=session)
-            print(f"[03_macro] OSF node {node}: discovered {len(files)} file(s).")
+            g_resp = session.get(guid_url, headers=headers, timeout=40, allow_redirects=True)
+            g_resp.raise_for_status()
+            g_data = g_resp.json().get("data") or {}
+            g_type = g_data.get("type", "")
+            files: list[dict[str, str]] = []
+            if g_type == "files":
+                fname = str((g_data.get("attributes") or {}).get("name") or f"{guid}.csv")
+                dl = (g_data.get("links") or {}).get("download")
+                if dl:
+                    files.append({"name": fname, "download_url": dl})
+                print(f"[03_macro] OSF GUID {guid} resolved to file: {fname}")
+            else:
+                node_id = str(g_data.get("id") or guid)
+                node_url = f"{OSF_API_BASE}/nodes/{node_id}/files/osfstorage/"
+                files = _walk_osf_files(node_url, session=session, max_depth=0)
+                print(f"[03_macro] OSF node {node_id}: discovered {len(files)} top-level file(s).")
+
             for fmeta in files:
                 fname = Path(fmeta["name"]).name
-                # Keep node prefix only if collision would occur
                 target = out_dir / fname
                 if target.exists() and target.stat().st_size > 0:
                     downloaded.append(target)
                     continue
-                if fname.lower().endswith((".csv", ".tsv", ".rds", ".xlsx", ".r")):
-                    r = session.get(fmeta["download_url"], headers=headers, timeout=60)
-                    r.raise_for_status()
-                    target.write_bytes(r.content)
-                    downloaded.append(target)
-                    print(f"  saved {target.name} ({len(r.content):,} bytes)")
+                r = session.get(fmeta["download_url"], headers=headers, timeout=60, allow_redirects=True)
+                r.raise_for_status()
+                target.write_bytes(r.content)
+                downloaded.append(target)
+                print(f"  saved {target.name} ({len(r.content):,} bytes)")
         except Exception as exc:
-            print(f"[03_macro] WARN: Could not fully fetch OSF node {node}: {exc}", file=sys.stderr)
+            print(f"[03_macro] WARN: Could not fully fetch OSF GUID {guid}: {exc}", file=sys.stderr)
     return downloaded
 
 
